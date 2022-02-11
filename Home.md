@@ -33,17 +33,17 @@ As principais classes do **Kernel** do GenESyS associadas à simulação (classe
 
 GenESys stá disponível no GitHub pelo endereço [https://github.com/rlcancian/genesys](https://github.com/rlcancian/genesys). O GenESyS, em seu estado atual de desenvolvimento, não é instalado. Após fazer o download do repositório num sistema com Ubuntu basta executar os comandos da listagem abaixo para instalar os pacotes de dependência e compilar o GenESys e gerar o arquivo executável de uma aplicação que usa o simulador. Esses comandos assumem que o sistema possui apenas o _Ubuntu Desktop 20.04.3 LTS_ recém instalado. O arquivo executável criado após a compilação está localizado em "_./dist/Debug/GNU-Linux/build/Debug/GNU-Linux_" e tem o mesmo nome do projeto. A aplicação que será executada no GenESyS é especificada no seu único arquivo de configuração: **Traits.h**. Alternativamente pode-se executar o comando \texttt{make library}, e o simulador será compilado como uma biblioteca de ligação dinâmica **simulator.so** que pode ser usada em qualquer outro programa para dar suporte à simulação de sistemas. Na versão dos estudantes essa funcionalidade foi desabilitada para facilitar a depuração, assim como a ligação dinâmica de plugins de simulação e do parser que interpreta expressões existentes nos modelos de simulação.
 
-echo "Atualizando pacotes e instalando dependencias"
-sudo apt-get update
-sudo apt-get -y upgrade
-sudo apt-get -y install build-essential git  #gcc g++
-sudo apt-get -y install qt5-default qtcreator libqt5designer5  #qt5-qmake
-echo "Clonando repositorio do GenESyS"
-git clone https://github.com/rlcancian/2019_2022_GenESyS.git
-echo "Compilando e executando"
-cd 2019_2022_GenESyS
-make QMAKE=qmake
-./dist/Debug/GNU-Linux/2019\_2022\_GenESyS
+echo "Atualizando pacotes e instalando dependencias";
+sudo apt-get update;
+sudo apt-get -y upgrade;
+sudo apt-get -y install build-essential git  #gcc g++;
+sudo apt-get -y install qt5-default qtcreator libqt5designer5  #qt5-qmake;
+echo "Clonando repositorio do GenESyS";
+git clone https://github.com/rlcancian/2019_2022_GenESyS.git;
+echo "Compilando e executando";
+cd 2019_2022_GenESyS;
+make QMAKE=qmake;
+./dist/Debug/GNU-Linux/2019\_2022\_GenESyS;
 
 O autor sugere que se use a IDE _Apache Netbeans_ para trabalhar com o GenESyS em nível de desenvolvedor e como interessado no funcionamento de simuladores de sistemas. O código-fonte do GenESyS é organizado em pastas lógicas pelo NetBeans, o que facilita a compreensão de sua estrutura e organização. Para instalar o NetBeans, execute o comando _sudo apt-get -y install netbeans_ ou faça o download da versão mais atual no website da _Apache_. Após instalado, abra o NetBeans e realize os seguintes passos para habilitar projetos em C++: (1) Acesse o Menu _Tools_,_Plugins_. Vá na aba _Settings_ e ative a opção _Netbens 8.2 Plugin Portal_. (2) Na aba _Available Plugins_ clique no botão _Check for Newest_ e então instale o plugin _C/C++_. (3) Na aba _Installed_ ative todos os plugins da categoria "C/C++" (CPPLiteKit e C/C++). Com projetos em C++ habilitados, você pode abrir o projeto do GenESyS. Para isso, vá no menu _File_, _Open Project_ e selecione a pasta com o glone do repositório do GenESyS no github (_2019\_2022\_GenESyS_). Você já pode começar a usar/programar/desenvolver esse simulador pelo NetBeans.
 
