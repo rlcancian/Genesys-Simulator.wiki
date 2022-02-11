@@ -4,6 +4,8 @@ GenESyS é um software gratuito de código aberto inspirado no Arena e objetiva 
 
 A arquitetura geral do GenESyS é apresenta na figura 1, organizada em camadas. Nela, o principal componente é o **GenESyS Kernel**, responsável por fornecer todos os serviços de simulação de modelos. Ele deve ser ligado dinamicamente a um software qualquer para criar uma aplicação, como representado no componente **Applications**. Se a aplicação precisar, ela também pode ligar dinamicamente ferramentas de simulação (**Tools**) disponibilizadas pelo GenESyS. Por ser um simulador expansível, os comportamentos representados em modelo de simulação são \texttt{Plugins} que devem ser ligados dinamicamente ao **Kernel**, do mesmo modo que um **Parser**, já que plugins podem definir expressões que precisam ser avaliadas pelo parser. Na versão acadêmica as ligações dinâmicas estão desativadas e todos os componentes são compilados juntos, o que facilita a depuração e entendimento dos princípios de simulação.
 
+![](https://arquivos.ufsc.br/f/f32ff119fe194e6cae72/?dl=1)
+
 As principais classes do **Kernel** do GenESyS associadas à simulação (classe **Simulator**) podem ser vistas na figura 2. O acesso a todas as demais classes se dá pela classe \texttt{Simulator}, que pode ser considerada a principal classe do GenESyS. Uma descrição geral e superficial das principais responsabilidades de cada classe apresentada nessa figura é dada a seguir:
 
 * Simulator: Fornece acesso às classes associadas (**ParserManager**, **TraceManager**, etc).
