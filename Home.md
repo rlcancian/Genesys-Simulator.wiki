@@ -4,7 +4,7 @@ Welcome to the **GenESyS** wiki.
 
 GenESyS (**Ge**neric and E**xp**ansible **S**ystem Simulator) is a C++-based simulation platform organized as an extensible software architecture for modeling and simulation. It combines a reusable kernel, parser infrastructure, plugin-oriented extensibility, optional applications, and automated tests.
 
-This page is the main entry point for understanding the current simulator structure.
+This page is the main entry point for understanding the current simulator structure and for navigating the rest of the wiki.
 
 > **Important**
 >
@@ -34,6 +34,8 @@ This makes GenESyS useful for at least three kinds of work:
 2. **extending** the simulator;
 3. **studying** the simulator as a software architecture.
 
+For a conceptual introduction, see [[What is GenESyS?]] and [[Simulation Concepts in GenESyS]].
+
 ---
 
 ## 2. Current Repository Reality
@@ -45,6 +47,8 @@ The repository has evolved. The most important current facts are:
 - standard workflows are described by **CMake presets**;
 - the codebase is organized primarily under `source/`;
 - older references to `project` / `projects` as the main build path should be treated as legacy documentation.
+
+For a structural reading of the repository, see [[Repository Overview]].
 
 ---
 
@@ -73,6 +77,8 @@ The root build currently exposes options such as:
 - `GENESYS_BUILD_PARSER`
 - `GENESYS_BUILD_PLUGINS`
 - `GENESYS_BUILD_TOOLS`
+
+For the practical workflow, go directly to [[Build and Run]].
 
 ---
 
@@ -129,6 +135,8 @@ cmake --build --preset ubsan
 ctest --preset ubsan
 ```
 
+For details and caveats, see [[Build and Run]].
+
 ---
 
 ## 5. Current Repository Structure
@@ -178,6 +186,8 @@ Unit and smoke tests.
 #### `models`
 Models and examples used with the simulator.
 
+For a fuller explanation, see [[Repository Overview]].
+
 ---
 
 ## 6. GUI Status
@@ -201,7 +211,7 @@ cmake -S . -B build/gui -G Ninja \
 cmake --build build/gui --target genesys_gui
 ```
 
-This requires a valid Qt environment and `qmake` available in `PATH`.
+See [[GUI and Interaction]] for the GUI perspective and [[Build and Run]] for the build perspective.
 
 ---
 
@@ -215,15 +225,13 @@ Unit tests live under:
 
 - `source/tests/unit`
 
-There is also a dedicated repository document for the kernel test workflow:
-
-- `source/tests/unit/KERNEL_UNIT_TESTS.md`
-
 ### Smoke tests
 
 Smoke tests live under:
 
 - `source/tests/smoke`
+
+For observability during execution, see [[Tracing and Breakpoints]]. For execution semantics, see [[ModelSimulation]] and [[Events and Future Events]].
 
 ---
 
@@ -244,33 +252,53 @@ That file reflects plugin families associated with:
 - cellular automata;
 - SPICE / circuit-oriented modeling.
 
-Therefore, GenESyS should be read as a **multi-paradigm extensible simulation platform**.
+To continue on this theme, read [[Plugin System]], [[Anatomy of a Plugin]], [[Autoloaded Plugins]], [[Standard Components]], and [[Modeling Domains]].
 
 ---
 
 ## 9. Suggested Wiki Navigation
 
-The wiki should guide readers progressively from general understanding to implementation details.
-
 ### Start here
-- **Home** — this page
 
-### Then continue with pages that explain:
-- the **current build process**
-- the **repository / source tree structure**
-- the **core architecture**
-- the **plugin architecture**
-- the **applications and GUI**
-- the **tests**
+- [[Home]]
 
-> **Replace the items below with the exact titles of the existing pages already present in your wiki**
->
-> - `[[EXACT EXISTING PAGE TITLE FOR BUILD / COMPILATION]]`
-> - `[[EXACT EXISTING PAGE TITLE FOR REPOSITORY STRUCTURE OR SOURCE TREE]]`
-> - `[[EXACT EXISTING PAGE TITLE FOR ARCHITECTURE]]`
-> - `[[EXACT EXISTING PAGE TITLE FOR PLUGINS]]`
-> - `[[EXACT EXISTING PAGE TITLE FOR GUI OR APPLICATIONS]]`
-> - `[[EXACT EXISTING PAGE TITLE FOR TESTS]]`
+### For newcomers
+
+- [[What is GenESyS?]]
+- [[Getting Started]]
+- [[Build and Run]]
+- [[Repository Overview]]
+
+### To understand the architecture
+
+- [[Core Architecture]]
+- [[Model]]
+- [[ModelSimulation]]
+- [[OnEventManager]]
+- [[Parser and Expressions]]
+- [[Events and Future Events]]
+- [[Simulation Concepts in GenESyS]]
+
+### To understand extensibility
+
+- [[Plugin System]]
+- [[Anatomy of a Plugin]]
+- [[Autoloaded Plugins]]
+- [[Standard Components]]
+- [[Modeling Domains]]
+
+### To understand usage and interaction
+
+- [[GUI and Interaction]]
+- [[Models and Examples]]
+- [[Tracing and Breakpoints]]
+- [[FAQ]]
+
+### For maintainers and contributors
+
+- [[Developer Guide]]
+- [[Docker Support]]
+- [[Repository Projects]]
 
 ---
 
@@ -301,14 +329,10 @@ At present, GenESyS should be understood as:
 
 ## 12. Suggested Next Reading
 
-After this page, the most natural next reading is:
+The most natural next pages after `Home` are:
 
-1. the wiki page that explains the **current build / compilation workflow**;
-2. the wiki page that explains the **current repository structure and architecture**;
-3. the wiki page that explains the **plugin organization**.
-
-> **Replace the items below with the exact titles of the existing pages already present in your wiki**
->
-> - `[[EXACT EXISTING PAGE TITLE FOR BUILD / COMPILATION]]`
-> - `[[EXACT EXISTING PAGE TITLE FOR ARCHITECTURE OR STRUCTURE]]`
-> - `[[EXACT EXISTING PAGE TITLE FOR PLUGINS]]`
+1. [[What is GenESyS?]]
+2. [[Getting Started]]
+3. [[Build and Run]]
+4. [[Repository Overview]]
+5. [[Core Architecture]]
