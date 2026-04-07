@@ -4,13 +4,13 @@ Welcome to the **GenESyS** wiki.
 
 GenESyS (**Ge**neric and E**xp**ansible **S**ystem Simulator) is a C++-based simulation platform organized as an extensible software architecture for modeling and simulation. It combines a reusable kernel, parser infrastructure, plugin-oriented extensibility, optional applications, and automated tests.
 
-This page is the main entry point for understanding the current simulator structure and for navigating the rest of the wiki.
+This page is the main navigation hub for the wiki.
 
 > **Important**
 >
-> Some older wiki pages may still reflect earlier repository layouts and older build flows.
+> Some historical documentation may still reflect older repository layouts and older build workflows.
 >
-> The current repository should now be interpreted primarily from:
+> For the current repository, the primary references are:
 >
 > - `CMakeLists.txt`
 > - `CMakePresets.json`
@@ -20,7 +20,7 @@ This page is the main entry point for understanding the current simulator struct
 
 ## 1. What GenESyS Is
 
-GenESyS is not best understood as a fixed simulator with a closed set of built-in blocks. It is better understood as a **simulation platform** built around:
+GenESyS is not best understood as a single fixed simulator with a closed set of built-in blocks. It is better understood as a **simulation platform** built around:
 
 - a reusable **simulation kernel**;
 - **parser / semantic infrastructure**;
@@ -34,13 +34,13 @@ This makes GenESyS useful for at least three kinds of work:
 2. **extending** the simulator;
 3. **studying** the simulator as a software architecture.
 
-For a conceptual introduction, see [[What is GenESyS?]] and [[Simulation Concepts in GenESyS]].
+For the conceptual introduction, start with [[What is GenESyS?]].
 
 ---
 
 ## 2. Current Repository Reality
 
-The repository has evolved. The most important current facts are:
+The most important current facts are:
 
 - the main build entry point is the **repository root**;
 - the build system is now **CMake-centered**;
@@ -48,7 +48,7 @@ The repository has evolved. The most important current facts are:
 - the codebase is organized primarily under `source/`;
 - older references to `project` / `projects` as the main build path should be treated as legacy documentation.
 
-For a structural reading of the repository, see [[Repository Overview]].
+For the current structural view, see [[Repository Overview]].
 
 ---
 
@@ -153,65 +153,26 @@ Genesys-Simulator/
 ├── models/
 ├── source/
 │   ├── applications/
-│   │   ├── gui/
-│   │   ├── terminal/
-│   │   └── web/
 │   ├── kernel/
-│   │   ├── simulator/
-│   │   ├── statistics/
-│   │   └── util/
 │   ├── parser/
 │   ├── plugins/
 │   └── tests/
 └── build/     # generated out-of-source build directories
 ```
 
-### Main areas
-
-#### `source/kernel`
-Core implementation of the reusable simulation kernel, utility layer, and statistics layer.
-
-#### `source/parser`
-Parser and expression / semantic support.
-
-#### `source/plugins`
-Plugin-related source code, including components and data definitions.
-
-#### `source/applications`
-Terminal, GUI, and web-related application layers.
-
-#### `source/tests`
-Unit and smoke tests.
-
-#### `models`
-Models and examples used with the simulator.
-
-For a fuller explanation, see [[Repository Overview]].
+For the detailed current structural explanation, see [[Repository Overview]].
 
 ---
 
 ## 6. GUI Status
 
-The Qt GUI remains part of the repository, but its build should be understood correctly.
+The Qt GUI remains part of the repository, but it should be understood as one application layer over the broader platform.
 
-### Current status
+The current GUI build is integrated into the root CMake workflow, but still depends on `qmake`.
 
-- the GUI is enabled from the **root CMake workflow**;
-- the GUI source lives under `source/applications/gui/qt/GenesysQtGUI`;
-- CMake orchestrates the GUI build;
-- the current GUI target still delegates actual compilation to `qmake`.
+For the GUI perspective, see [[GUI and Interaction]].
 
-### Example
-
-```bash
-cmake -S . -B build/gui -G Ninja \
-  -DGENESYS_BUILD_GUI_APPLICATION=ON \
-  -DGENESYS_BUILD_TESTS=OFF
-
-cmake --build build/gui --target genesys_gui
-```
-
-See [[GUI and Interaction]] for the GUI perspective and [[Build and Run]] for the build perspective.
+For the build perspective, see [[Build and Run]].
 
 ---
 
@@ -219,40 +180,30 @@ See [[GUI and Interaction]] for the GUI perspective and [[Build and Run]] for th
 
 Testing is part of the normal development workflow.
 
-### Unit tests
+The current repository includes:
 
-Unit tests live under:
+- unit tests;
+- smoke tests;
+- kernel-focused test workflows;
+- sanitizer-oriented workflows.
 
-- `source/tests/unit`
-
-### Smoke tests
-
-Smoke tests live under:
-
-- `source/tests/smoke`
-
-For observability during execution, see [[Tracing and Breakpoints]]. For execution semantics, see [[ModelSimulation]] and [[Events and Future Events]].
+For the execution-oriented testing path, see [[Build and Run]] and [[Tracing and Breakpoints]].
 
 ---
 
 ## 8. Plugin-Oriented Scope
 
-One of the clearest indicators of the modeling breadth of GenESyS is:
+One of the defining strengths of GenESyS is its plugin-oriented design.
 
-- `autoloadplugins.txt`
+The platform is intended to support multiple modeling families through a shared core and extensibility mechanisms.
 
-That file reflects plugin families associated with:
+For this perspective, read:
 
-- discrete-event and process-oriented simulation;
-- queues, resources, and routing;
-- state-machine and modal modeling;
-- differential equations and numerical support;
-- formulas and schedules;
-- Markov-chain-related modeling;
-- cellular automata;
-- SPICE / circuit-oriented modeling.
-
-To continue on this theme, read [[Plugin System]], [[Anatomy of a Plugin]], [[Autoloaded Plugins]], [[Standard Components]], and [[Modeling Domains]].
+- [[Plugin System]]
+- [[Anatomy of a Plugin]]
+- [[Autoloaded Plugins]]
+- [[Standard Components]]
+- [[Modeling Domains]]
 
 ---
 
@@ -261,25 +212,53 @@ To continue on this theme, read [[Plugin System]], [[Anatomy of a Plugin]], [[Au
 ### Start here
 
 - [[Home]]
-
-### For newcomers
-
 - [[What is GenESyS?]]
 - [[Getting Started]]
+
+### If you are new to the repository
+
+Read in this order:
+
+1. [[What is GenESyS?]]
+2. [[Getting Started]]
+3. [[Build and Run]]
+4. [[Repository Overview]]
+5. [[Core Architecture]]
+
+### If you are mainly a user
+
+Read:
+
+- [[Getting Started]]
+- [[Build and Run]]
+- [[GUI and Interaction]]
+- [[Models and Examples]]
+- [[FAQ]]
+
+### If you are mainly a developer
+
+Read:
+
+- [[Developer Guide]]
 - [[Build and Run]]
 - [[Repository Overview]]
-
-### To understand the architecture
-
 - [[Core Architecture]]
+- [[Plugin System]]
+
+### If you want to understand execution semantics
+
+Read:
+
+- [[Simulation Concepts in GenESyS]]
 - [[Model]]
 - [[ModelSimulation]]
-- [[OnEventManager]]
-- [[Parser and Expressions]]
 - [[Events and Future Events]]
-- [[Simulation Concepts in GenESyS]]
+- [[OnEventManager]]
+- [[Tracing and Breakpoints]]
 
-### To understand extensibility
+### If you want to understand extensibility
+
+Read:
 
 - [[Plugin System]]
 - [[Anatomy of a Plugin]]
@@ -287,18 +266,13 @@ To continue on this theme, read [[Plugin System]], [[Anatomy of a Plugin]], [[Au
 - [[Standard Components]]
 - [[Modeling Domains]]
 
-### To understand usage and interaction
+### If you want examples and domain breadth
 
-- [[GUI and Interaction]]
+Read:
+
 - [[Models and Examples]]
-- [[Tracing and Breakpoints]]
-- [[FAQ]]
-
-### For maintainers and contributors
-
-- [[Developer Guide]]
-- [[Docker Support]]
-- [[Repository Projects]]
+- [[Modeling Domains]]
+- [[Simulation Concepts in GenESyS]]
 
 ---
 
@@ -311,7 +285,7 @@ The implementation of GenESyS has evolved significantly. As a consequence, some 
 - references to earlier repository layouts;
 - assumptions about classes and modules that no longer match the current source tree.
 
-When in doubt, prefer the current source tree and root CMake files over older historical text.
+When in doubt, prefer the current source tree and root build files over older historical text.
 
 ---
 
@@ -329,7 +303,7 @@ At present, GenESyS should be understood as:
 
 ## 12. Suggested Next Reading
 
-The most natural next pages after `Home` are:
+For most readers, the best next pages after `Home` are:
 
 1. [[What is GenESyS?]]
 2. [[Getting Started]]
