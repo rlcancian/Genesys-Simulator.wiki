@@ -1,47 +1,53 @@
 # Getting Started
 
-This page is the best starting point for readers who are new to GenESyS and want a practical path through the current repository and documentation.
+This page is for readers who want a **practical and current onboarding path** into GenESyS.
+
+It is intentionally narrower than [[Home]].  
+`Home` is the navigation hub.  
+`Getting Started` is the first guided path.
 
 > **Important**
 >
 > The current repository is organized around a root-level CMake workflow.
 >
-> If you encounter older references to legacy build layouts or older project-folder-centered instructions, prefer the current root build files and current wiki pages.
+> If you encounter older references to legacy build layouts or project-folder-centered instructions, prefer the current root build files and current wiki pages.
 
 ---
 
-## 1. What You Should Understand First
+## 1. What You Should Do First
 
-If you are new to GenESyS, do not start by reading random source files or isolated plugins.
+If you are new to GenESyS, do not start by reading isolated source files or arbitrary plugins.
 
-A better starting sequence is:
+A better first sequence is:
 
 1. understand what GenESyS is conceptually;
-2. understand how to build the current repository;
-3. understand how the repository is organized;
+2. build the current repository in a standard way;
+3. understand the repository structure;
 4. understand the core architecture;
-5. only then go deeper into specific classes, plugins, or interfaces.
+5. only then go deeper into plugins, GUI, or internal classes.
+
+That sequence will save time and reduce confusion.
 
 ---
 
-## 2. Minimal Reading Path
+## 2. The Minimal Reading Path
 
-A good minimal path is:
+For a sound first pass, read these pages in order:
 
 1. [[What is GenESyS?]]
 2. [[Build and Run]]
 3. [[Repository Overview]]
 4. [[Core Architecture]]
 
-That path gives you the essential context needed to interpret the rest of the wiki correctly.
+This is the smallest sequence that usually gives a correct mental model of the platform.
 
 ---
 
-## 3. Minimal Operational Path
+## 3. The Minimal Operational Path
 
-If your goal is to get the current repository working as quickly as possible, the main operational entry point is [[Build and Run]].
+If your first goal is simply to get the repository working in its current form, go directly to [[Build and Run]].
 
-The most useful first command sequence for a general debug build is:
+The standard general-purpose debug workflow is:
 
 ```bash
 cmake --preset debug
@@ -49,98 +55,104 @@ cmake --build --preset debug
 ctest --preset debug
 ```
 
-This gives you a practical and current starting point without assuming historical build workflows.
+This is the current operational baseline.
 
 ---
 
-## 4. Choose Your Perspective
+## 4. Choose the Right Next Branch
 
-After the initial overview, the next page depends on what you want.
+After the first four pages, the right next step depends on your goal.
 
-### If you are a user
-Read:
+### If you want to run and inspect models
+Continue with:
 
 - [[GUI and Interaction]]
 - [[Models and Examples]]
 - [[FAQ]]
 
-### If you are a developer
-Read:
+### If you want to understand simulator execution
+Continue with:
 
-- [[Developer Guide]]
-- [[Core Architecture]]
-- [[Plugin System]]
-
-### If you are interested in execution semantics
-Read:
-
+- [[Simulation Concepts in GenESyS]]
 - [[Model]]
 - [[ModelSimulation]]
 - [[Events and Future Events]]
-- [[OnEventManager]]
 
-### If you are interested in modeling breadth
-Read:
+### If you want to extend the platform
+Continue with:
+
+- [[Developer Guide]]
+- [[Plugin System]]
+- [[Anatomy of a Plugin]]
+
+### If you want the broad domain perspective
+Continue with:
 
 - [[Modeling Domains]]
 - [[Standard Components]]
-- [[Simulation Concepts in GenESyS]]
+- [[Autoloaded Plugins]]
 
 ---
 
-## 5. What to Avoid at the Beginning
+## 5. Common Beginner Mistakes
 
-At the beginning, avoid these common mistakes:
+The most common beginner mistakes are:
 
-- starting from random plugin files without understanding the platform;
+- starting from random plugin files without architectural context;
 - assuming the GUI is the whole system;
-- assuming the repository is still centered on historical project-folder layouts;
-- treating older documentation as more authoritative than the current source tree and root build files.
+- assuming the repository is still centered on older project layouts;
+- treating historical documentation as more authoritative than the current root build files and source tree.
+
+This page exists largely to prevent those mistakes.
 
 ---
 
-## 6. Good First Questions to Ask
+## 6. A Good First-Day Plan
 
-A good beginner should quickly answer the following:
+A good first-day onboarding path is:
 
-- What is GenESyS architecturally?
-- How do I build the current repository?
-- Where do kernel, parser, plugins, and applications live?
-- What role do plugins play?
-- What are the main simulation concepts used by the platform?
+1. read [[What is GenESyS?]];
+2. read [[Build and Run]];
+3. build the repository with the standard debug workflow;
+4. read [[Repository Overview]];
+5. read [[Core Architecture]];
+6. then branch according to your interest.
 
-The pages listed above are designed to answer those questions.
-
----
-
-## 7. If You Want a Fast but Sound Path
-
-A compact but effective path is:
-
-1. [[What is GenESyS?]]
-2. [[Build and Run]]
-3. [[Repository Overview]]
-4. [[Core Architecture]]
-5. [[Models and Examples]]
-
-This is usually enough to start reading code or running examples with the right mental model.
+This gives both conceptual and operational footing.
 
 ---
 
-## 8. If You Want a Deeper Technical Path
+## 7. A Good First Technical Goal
 
-A deeper path is:
+A good first technical goal is not “understand everything”.
 
-1. [[What is GenESyS?]]
-2. [[Repository Overview]]
-3. [[Build and Run]]
-4. [[Core Architecture]]
-5. [[Simulation Concepts in GenESyS]]
-6. [[Model]]
-7. [[ModelSimulation]]
-8. [[Plugin System]]
+A better first goal is:
 
-This sequence is especially good for developers and researchers.
+- understand the build;
+- understand the repository structure;
+- understand the kernel / parser / plugin / application split;
+- identify your reading branch.
+
+That is enough to begin productively.
+
+---
+
+## 8. Suggested Next Reading by Reader Type
+
+### New user
+- [[Build and Run]]
+- [[GUI and Interaction]]
+- [[Models and Examples]]
+
+### New developer
+- [[Repository Overview]]
+- [[Core Architecture]]
+- [[Developer Guide]]
+
+### New researcher
+- [[Simulation Concepts in GenESyS]]
+- [[Modeling Domains]]
+- [[Plugin System]]
 
 ---
 
@@ -151,4 +163,4 @@ After this page, the most natural next reading is:
 1. [[Build and Run]]
 2. [[Repository Overview]]
 3. [[Core Architecture]]
-4. [[Models and Examples]]
+4. [[GUI and Interaction]]
