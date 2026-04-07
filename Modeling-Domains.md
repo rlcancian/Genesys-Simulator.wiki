@@ -1,213 +1,139 @@
 # Modeling Domains
 
-One of the most important aspects of GenESyS is that it is **not limited to a single modeling paradigm**.
+GenESyS should be understood as a **multi-domain** and **multi-paradigm** simulation platform.
 
-Although discrete-event simulation is central to the platform, the repository structure and the plugin ecosystem indicate support for a broader range of modeling domains.
-
-This page organizes those domains conceptually.
+This page explains the main modeling domains that the platform is intended to support conceptually and architecturally.
 
 ---
 
 ## Why Modeling Domains Matter
 
-Understanding the modeling domains supported by GenESyS helps answer important questions:
+Understanding the supported modeling domains is important because it reveals the breadth of the platform.
 
-- what kinds of systems can the platform represent;
-- how broad the plugin architecture really is;
-- whether the platform is only a DES tool or something more general;
-- how research and extension can be organized.
+A simulator that supports only one style of model has a very different architectural meaning from a platform that can host many styles over a shared core.
 
-This is one of the strongest reasons to think of GenESyS as a **platform** rather than merely a simulator.
+GenESyS belongs to the second category.
 
 ---
 
 ## 1. Discrete-Event Simulation
 
-This is one of the most visible and mature domains in GenESyS.
+Discrete-event simulation is one of the most natural domains in which GenESyS operates.
 
-Typical elements include:
-- entity creation and disposal;
-- queues;
-- resources;
-- delay/activity blocks;
-- seize/release logic;
-- routing and decisions;
-- process-oriented flow.
+This includes models where state changes occur at meaningful event times rather than continuously at every instant.
 
-This domain corresponds to the classic logic of:
-- future events;
-- simulated time;
-- entity progression through model components.
+Related pages:
 
-See also:
-- [[Standard Components]]
 - [[Events and Future Events]]
-- [[Simulation Concepts in GenESyS]]
+- [[ModelSimulation]]
+- [[Standard Components]]
 
 ---
 
 ## 2. Queueing and Service-System Modeling
 
-A large subset of the discrete-event functionality is especially suited to service-system and queueing models.
+The presence of queues, resources, seize/release-style concepts, and service-flow components indicates clear support for queueing and service-system modeling.
 
-Typical concepts:
-- waiting lines;
-- resource competition;
-- service completion;
-- system congestion;
-- response-time analysis.
-
-This is useful for:
-- service systems;
-- manufacturing-like flows;
-- logistics;
-- operational systems;
-- computational service abstractions.
+This is one of the most practically useful modeling families in the platform.
 
 ---
 
 ## 3. Logic / FSM / EFSM Modeling
 
-The plugin ecosystem indicates support for finite-state and logic-oriented modeling, including plugins associated with:
+GenESyS is not limited to process-flow semantics.
 
-- FSM state/transition structures;
-- EFSM-related elements;
-- modal or logic-oriented behavior.
+The platform also has clear ties to logic-oriented and state-machine-oriented modeling, including FSM and EFSM-related structures.
 
-This is important because it expands the platform into domains where:
-- control logic matters explicitly;
-- system behavior is state-driven rather than only entity-flow driven;
-- formal state transition structures are useful.
-
-This also makes GenESyS relevant for logical and cyber-physical modeling discussions.
+This is important for readers interested in control logic, reactive behavior, and structured transition systems.
 
 ---
 
 ## 4. Cellular Automata
 
-The plugin list includes support for cellular automata.
+The plugin landscape of the platform also includes cellular automata support.
 
-This means the platform can also be used for modeling where:
-- space is discretized;
-- local interaction is central;
-- evolution happens according to local update rules.
-
-This is a very different modeling style from classic queue/resource DES, and its presence in the same platform is architecturally significant.
+This shows that the platform is not constrained to only event-driven process-flow abstractions.
 
 ---
 
 ## 5. Differential Equations and Dynamic Modeling
 
-Plugins such as those related to differential equations and solvers indicate support or intended support for continuous-time or numerically integrated dynamic modeling.
+The presence of differential-equation-related and numerical-support-oriented plugins suggests support for dynamic-system modeling beyond purely discrete-event semantics.
 
-This matters because many systems require:
-- continuous state evolution;
-- numerical integration;
-- time-dependent dynamics not reducible to pure event scheduling.
-
-This extends the platform toward physical, dynamic, and hybrid system modeling.
+This broadens the platform toward continuous or dynamic domains.
 
 ---
 
 ## 6. Markov and Stochastic-Structure Modeling
 
-The presence of Markov-chain-related plugins suggests support for stochastic-structure-oriented modeling beyond traditional event scheduling.
-
-This can be relevant when:
-- probabilistic state transitions are central;
-- system evolution is studied through stochastic state structure rather than process flow alone.
+Markov-related plugins and stochastic structures indicate support for analytical and probabilistic modeling styles that are distinct from ordinary flow-driven models.
 
 ---
 
 ## 7. Circuit / SPICE / Electronic Modeling
 
-The plugin ecosystem strongly suggests support for SPICE-like and circuit-oriented modeling through plugins such as:
+One of the strongest signals of domain breadth is the inclusion of circuit- and SPICE-related elements.
 
-- circuit containers;
-- nodes;
-- voltage sources;
-- passive components;
-- semiconductor elements;
-- related simulation support.
-
-This is particularly important because it shows that GenESyS reaches beyond traditional discrete-event simulation into electrical/electronic system representation.
+This means GenESyS extends into electronic-system-oriented modeling and related simulation concerns.
 
 ---
 
 ## 8. Digital Logic Modeling
 
-Plugins related to logic gates such as:
-- AND
-- OR
-- NOT
-- NAND
-- NOR
-- XOR
-- XNOR
-
-indicate support for digital-logic-oriented abstractions.
-
-This makes the platform useful for:
-- logic-system modeling;
-- educational exploration of digital behavior;
-- hybrid combinations with broader simulation ideas.
+The presence of gate-oriented plugin names suggests support for digital-logic-style structures as part of the broader platform.
 
 ---
 
 ## 9. Hybrid and Multi-Domain Modeling
 
-Perhaps the most interesting domain-level conclusion is that GenESyS appears suitable for **multi-domain and hybrid modeling**.
+Because the platform combines a shared core with plugin-oriented extensibility, it can support hybrid and multi-domain combinations rather than only isolated domain silos.
 
-Because the platform supports:
-- discrete-event components;
-- logic/FSM structures;
-- cellular automata;
-- dynamic/continuous elements;
-- circuit-like plugins;
-
-it becomes possible, at least architecturally, to imagine models that integrate more than one paradigm.
-
-This is especially valuable for research and experimentation.
+This is one of the most architecturally significant aspects of GenESyS.
 
 ---
 
 ## 10. Biological and Organic System Modeling
 
-Even if not every biological abstraction is explicitly present as a named plugin today, the architecture of GenESyS is especially promising for research involving:
+The breadth of the platform also makes it relevant to readers interested in biological, biochemical, or organic-system-inspired modeling directions, especially in research or experimental contexts.
 
-- system organization;
-- hybrid logic/dynamics;
-- extensible domain abstractions;
-- complex structured models.
-
-This makes it relevant for more experimental domains such as:
-- biological computation;
-- biochemical process modeling;
-- organic-system simulation;
-- hybrid bio-inspired systems.
-
-The platform’s generic and extensible design is what makes this plausible.
+This is not the narrowest conventional simulator worldview, and it is one of the reasons the platform is architecturally interesting.
 
 ---
 
 ## Why This Breadth Is Important
 
-A platform that supports multiple domains can serve several roles at once:
+This breadth matters because it means GenESyS can serve as:
 
-- practical simulation tool;
-- teaching platform;
-- research platform;
-- architecture experimentation environment.
+- a simulator;
+- an extensible modeling platform;
+- an educational architecture;
+- and a research platform.
 
-This is one of GenESyS’s strongest distinguishing characteristics.
+The plugin system is central to this breadth.
+
+Related page:
+
+- [[Plugin System]]
+
+---
+
+## Relationship with Other Pages
+
+This page should be read together with:
+
+- [[Plugin System]]
+- [[Autoloaded Plugins]]
+- [[Standard Components]]
+- [[Simulation Concepts in GenESyS]]
+- [[Models and Examples]]
 
 ---
 
 ## What to Read Next
 
-Continue with:
+After this page, the most natural next reading is:
 
-- [[Plugin System]]
-- [[Autoloaded Plugins]]
-- [[Standard Components]]
-- [[Core Architecture]]
+1. [[Plugin System]]
+2. [[Autoloaded Plugins]]
+3. [[Standard Components]]
+4. [[Models and Examples]]
