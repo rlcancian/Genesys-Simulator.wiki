@@ -1,112 +1,178 @@
 # Repository Projects
 
-The `projects/` directory contains project-related artifacts used to work with the GenESyS codebase in structured development and build environments.
+This page explains how to interpret the idea of “projects” in the GenESyS repository **today**, after the migration to a root-centered CMake workflow.
 
-This page explains how to think about that directory and why it matters.
-
----
-
-## Why `projects/` Exists
-
-A repository like GenESyS is more than a set of `.cpp` and `.h` files.
-
-To build, debug, maintain, and evolve the platform efficiently, it often helps to organize:
-- IDE project files;
-- build metadata;
-- environment-specific project support;
-- development workflow artifacts.
-
-That is the role of `projects/`.
+> **Important**
+>
+> This page should no longer be read as if `projects/` were the primary build entry point for the current repository.
+>
+> The current repository is built primarily from the root-level:
+>
+> - `CMakeLists.txt`
+> - `CMakePresets.json`
 
 ---
 
-## What This Directory Usually Represents
+## Why This Page Exists
 
-Although the exact contents may evolve over time, `projects/` typically serves as the place for:
+Historically, many long-lived repositories accumulate IDE-oriented and workflow-oriented project structures over time.
 
-- project definitions for development environments;
-- build-entry structures;
-- organized development workflows;
-- project-level grouping of source and toolchain configuration.
+GenESyS is such a repository.
 
-This is especially important in a platform that is:
-- multi-part;
-- plugin-rich;
-- not limited to a tiny single-binary structure.
+That means the word **project** may refer to different things depending on historical context:
 
----
+- IDE-oriented project artifacts from earlier workflows;
+- conceptual project organization for developers;
+- or the broader repository organization as a software project.
 
-## Why Developers Should Care
-
-If you want to:
-- build the platform;
-- open it in an IDE;
-- debug it comfortably;
-- extend it;
-- navigate it through structured project files;
-
-then `projects/` may be one of the first places you should inspect.
-
-It can often tell you:
-- how the codebase is intended to be opened;
-- which build paths are expected;
-- how source and plugin code are grouped.
+This page exists to disambiguate those meanings.
 
 ---
 
-## Relationship with Other Top-Level Directories
+## 1. The Current Situation
 
-A useful way to think about the repository is:
+For the current repository, the most important fact is:
 
-- `source/` = implementation
-- `models/` = model artifacts and examples
-- `documentation/` = documentation artifacts
-- `docker/` = environment/container support
-- `projects/` = project/build organization
+**the main build workflow is no longer centered on a `projects/` directory.**
 
-This makes `projects/` the bridge between raw source code and actual development workflow.
+Instead, the repository is now driven from the root by CMake and presets.
 
----
+So if you want to build, test, or understand the current codebase operationally, you should start from:
 
-## Project Files Are Not the Whole Architecture
-
-It is important not to confuse project files with the architecture of the simulator.
-
-Project files help you:
-- open;
-- build;
-- debug;
-- organize development.
-
-But the conceptual and architectural structure of GenESyS still lives primarily in:
-- `source/`
-- the kernel classes;
-- the plugin system;
-- the event-driven simulation engine.
-
-So `projects/` is operationally important, but it is not the architecture itself.
-
----
-
-## Good Use of `projects/`
-
-A productive way to use this directory is:
-
-1. inspect it to understand expected build workflows;
-2. use it to open the codebase in the intended environment;
-3. then return to the core wiki pages for architectural understanding.
-
-Recommended follow-up:
 - [[Build and Run]]
+- [[Repository Overview]]
+
+rather than from any older project directory logic.
+
+---
+
+## 2. Historical Meaning of “Projects”
+
+In older documentation or in older repository states, “projects” may have referred to:
+
+- IDE project files;
+- specific build-system support files;
+- older organization strategies used to open or build the code;
+- experimental or environment-specific organization mechanisms.
+
+Those meanings are not necessarily wrong historically, but they are no longer the best way to interpret the current repository.
+
+---
+
+## 3. Modern Interpretation
+
+Today, the best interpretation of “repository projects” in GenESyS is:
+
+- **the repository as a software project**, organized into coherent subsystems;
+- optional front-end applications;
+- supporting assets;
+- examples;
+- and verification infrastructure.
+
+In other words, the useful modern meaning is architectural and workflow-oriented, not merely directory-oriented.
+
+---
+
+## 4. What Should Be Considered Primary Now
+
+When working with the current repository, treat the following as primary:
+
+- the root build files;
+- the `source/` tree;
+- preset-based build workflows;
+- the separation between kernel, parser, plugins, applications, and tests.
+
+This is now more important than older notions of IDE-centric project organization.
+
+---
+
+## 5. What Should Be Considered Legacy or Secondary
+
+Treat the following with caution:
+
+- old references that tell you to start from `projects/`;
+- old build instructions that ignore root-level CMake;
+- older IDE-only assumptions;
+- historical organization notes that no longer match the present source tree.
+
+This does not make the old material useless, but it does make it **secondary** to the current repository reality.
+
+---
+
+## 6. Repository as a Multi-Subsystem Project
+
+The current repository is better understood as a composition of subsystem-level projects:
+
+- **kernel project**
+- **parser project**
+- **plugin project**
+- **application-layer projects**
+- **test project**
+- **example-model assets**
+
+That is a more accurate and current view than a directory-centered notion of “projects”.
+
+Related pages:
+
+- [[Repository Overview]]
 - [[Core Architecture]]
 - [[Developer Guide]]
 
 ---
 
-## What to Read Next
+## 7. If You Are Opening the Repository in an IDE
 
-Continue with:
+If you are using an IDE, the modern recommendation is not “find the old project folder and open that”.
+
+Instead, prefer:
+
+- opening the repository through CMake support in the IDE;
+- using the root `CMakeLists.txt`;
+- using presets where supported.
+
+This aligns the IDE workflow with the current repository truth.
+
+For operational details, see [[Build and Run]].
+
+---
+
+## 8. If You Are Maintaining Old Documentation
+
+When maintaining older pages or onboarding notes, revise any wording that implies:
+
+- `projects/` is the main build entry point;
+- old project files are the authoritative workflow;
+- current development should start from a legacy directory organization.
+
+When possible, redirect readers to:
 
 - [[Build and Run]]
-- [[Developer Guide]]
 - [[Repository Overview]]
+- [[Developer Guide]]
+
+---
+
+## 9. Relationship with Other Pages
+
+This page is not the best starting point for newcomers.
+
+It is mainly useful for clarifying the difference between:
+
+- historical repository organization;
+- and the current repository workflow.
+
+For a modern structural view, prefer [[Repository Overview]].
+
+For practical build instructions, prefer [[Build and Run]].
+
+For contributor workflow, prefer [[Developer Guide]].
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[Repository Overview]]
+2. [[Build and Run]]
+3. [[Developer Guide]]
