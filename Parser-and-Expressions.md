@@ -1,149 +1,130 @@
 # Parser and Expressions
 
-GenESyS includes explicit support for **parsing and evaluating expressions**.
+This page explains the role of the parser and expression layer in the GenESyS platform.
 
-This matters because simulation models often need more than fixed numeric parameters.  
-A model may need to evaluate expressions involving:
-
-- constants;
-- variables;
-- attributes;
-- mathematical functions;
-- probability distributions;
-- references to queues, resources, or other model elements;
-- plugin-defined functions.
-
-Because of this, parsing is not a secondary feature. It is part of the modeling infrastructure.
+In GenESyS, parsing and expressions are not just convenience features. They are part of the semantic infrastructure of the simulator.
 
 ---
 
-## Why Expressions Matter
+## 1. Why the Parser Layer Matters
 
-A realistic simulation model often requires expressions such as:
+A simulator becomes more powerful when behavior is not limited to fixed compiled constants.
 
-- interarrival time formulas;
-- service-time expressions;
-- routing conditions;
-- statistical references;
-- queue- and resource-related queries;
-- control logic.
+Expression support allows the platform to represent model semantics that depend on:
 
-If the platform could only accept fixed numeric literals, the modeling language would be too limited.
+- configurable values;
+- formulas;
+- textual expressions;
+- interpreted parameters;
+- and model-level evaluation logic.
 
-The parser gives the platform expressive power.
-
----
-
-## The Role of `Parser_if`
-
-GenESyS uses a parser abstraction rather than hardwiring one fixed parsing mechanism everywhere.
-
-The `Parser_if` interface indicates that the platform expects a parser capable of:
-
-- evaluating expressions;
-- reporting parsing success or failure;
-- providing error messages;
-- integrating with a sampler;
-- exposing parser-related functionality through a common interface.
-
-This is an architectural sign that parsing is treated as a service of the platform, not as a random utility function.
+This is why the parser is part of the architecture rather than a peripheral utility.
 
 ---
 
-## Parsing and Simulation
+## 2. Parser as Semantic Infrastructure
 
-Expression parsing is deeply connected to simulation execution.
+The parser layer should be understood as a semantic service that helps connect:
 
-Examples:
-- a Create component may evaluate an interarrival-time expression;
-- a Delay component may evaluate a service-time expression;
-- a routing condition may depend on an expression involving variables or attributes;
-- a plugin may introduce new functions that become part of the expression language.
+- model definitions;
+- configurable behaviors;
+- plugin logic;
+- and runtime evaluation.
 
-This means the parser participates directly in the semantics of the model.
-
----
-
-## Parser and Sampling
-
-The parser is not isolated from stochastic behavior.
-
-Because simulation expressions may involve distributions and random sampling, the parser is linked to a sampling interface.
-
-This is especially important in simulation, where expressions often combine:
-- deterministic arithmetic;
-- model state;
-- random-variable generation.
-
-That combination makes the parser a key part of the execution environment.
+Without this layer, extensibility would be much less expressive.
 
 ---
 
-## Expression Language Extensibility
+## 3. Parser and the Core Platform
 
-One of the most interesting aspects of GenESyS is that the expression language is not necessarily fixed forever.
+The parser is tightly related to the rest of the platform because its results affect model semantics, not just syntax.
 
-The platform design allows parser-recognized constructs to be extended, especially through plugins.
+This means parser concerns should often be read together with:
 
-This means plugins may contribute:
-- new functions;
-- new symbolic references;
-- new semantics associated with domain-specific model elements.
+- core architecture;
+- model representation;
+- plugin behavior;
+- and simulation execution.
 
-That makes the parser part of the extensibility story of the platform.
+Related pages:
 
----
-
-## Why This Is Important Architecturally
-
-Treating parsing as a platform-level service has several advantages:
-
-### 1. Separation of concerns
-Components do not need to implement their own ad hoc expression logic.
-
-### 2. Consistency
-Expressions are interpreted in a common framework.
-
-### 3. Extensibility
-The language can grow with the platform.
-
-### 4. Better modeling expressiveness
-Users can define richer model behavior.
+- [[Core Architecture]]
+- [[Model]]
+- [[Plugin System]]
 
 ---
 
-## Typical Things the Parser Supports
+## 4. Parser and Plugins
 
-Depending on the active language configuration and installed plugins, expressions may involve:
+Many extensible simulator behaviors become much more valuable when plugins can rely on expression support rather than only hardcoded parameters.
 
-- numbers;
-- arithmetic operators;
-- logical relations;
-- mathematical functions;
-- trigonometric functions;
-- probability-related functions;
-- kernel-defined functions;
-- plugin-defined functions;
-- references to attributes and model data.
+That means the parser layer contributes directly to plugin flexibility.
 
----
+For that reason, readers interested in extensibility should not treat parser support as unrelated to plugin design.
 
-## Why Developers Should Care
-
-If you are extending the platform, the parser matters because:
-
-- many components depend on expression evaluation;
-- new model domains may require new parser-recognized functions;
-- parser failures can affect model validation and runtime behavior;
-- parser integration is a key part of a plugin-rich architecture.
-
----
-
-## What to Read Next
-
-Continue with:
+Related pages:
 
 - [[Plugin System]]
 - [[Anatomy of a Plugin]]
+
+---
+
+## 5. Parser and Model Semantics
+
+Expressions matter because they affect what a model means, not only how it is written.
+
+That makes the parser relevant to:
+
+- parameter interpretation;
+- formula-driven model behavior;
+- condition evaluation;
+- and dynamic semantic configuration.
+
+---
+
+## 6. Parser and Current Repository Structure
+
+In the current repository, parser-related implementation is separated into its own source area:
+
+- `source/parser`
+
+This reinforces the idea that parsing is an explicit architectural concern.
+
+For structural context, see [[Repository Overview]].
+
+---
+
+## 7. Why This Design Is Good
+
+Architecturally, it is preferable to separate parser responsibilities from unrelated concerns such as GUI logic or domain-specific component code.
+
+This gives the platform:
+
+- clearer subsystem boundaries;
+- better maintainability;
+- better reuse of semantic infrastructure;
+- and stronger extensibility.
+
+---
+
+## 8. Relationship with Other Pages
+
+This page should be read together with:
+
+- [[Core Architecture]]
 - [[Model]]
+- [[Plugin System]]
 - [[Simulation Concepts in GenESyS]]
+
+If you are focused on execution semantics, continue with [[ModelSimulation]] and [[Events and Future Events]].
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[Model]]
+2. [[Plugin System]]
+3. [[Core Architecture]]
+4. [[Simulation Concepts in GenESyS]]
