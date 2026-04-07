@@ -1,208 +1,139 @@
 # Model
 
-The `Model` class is one of the most important abstractions in GenESyS.
+This page explains the role of the **Model** abstraction in GenESyS.
 
-A model is not just a diagram or a collection of blocks. In GenESyS, a model is the central object that brings together:
+The model is one of the most central concepts in the platform. It is where structure, semantics, components, data definitions, and execution context come together.
 
-- model components;
+---
+
+## 1. Why the Model Matters
+
+A simulation platform needs some central abstraction that represents “the simulation model” as a coherent whole.
+
+In GenESyS, the model is not just a diagram or a passive container. It is better understood as the organizing structure in which:
+
+- components are assembled;
+- data definitions are associated;
+- execution semantics are made meaningful;
+- and simulator services are made available to the runtime.
+
+---
+
+## 2. The Model as an Integrating Structure
+
+The model connects multiple architectural concerns:
+
+- component structure;
 - model data;
-- the future events list;
-- parsing support;
-- tracing and event notifications;
-- controls and responses;
-- simulation execution support.
+- simulation control;
+- parser-supported semantics;
+- event-related behavior;
+- and observability-related services.
 
-Because of this, understanding `Model` is essential for understanding the whole platform.
-
----
-
-## Why `Model` Is Central
-
-A simulation model needs more than structure. It needs:
-
-- data;
-- components;
-- events;
-- validation;
-- persistence;
-- execution support.
-
-In GenESyS, all of these come together around the `Model` object.
-
-This makes `Model` the main integration point between:
-- the simulation kernel;
-- the plugin/component layer;
-- the parser;
-- the simulation engine;
-- the tooling and observability infrastructure.
+This is one reason the `Model` concept is central to understanding the simulator.
 
 ---
 
-## Main Responsibilities of `Model`
+## 3. Model and Components
 
-### 1. Represent the simulation model
-The model contains the components and data definitions that together describe the system being simulated.
+Components do not become meaningful in isolation. They become meaningful as part of a model structure.
 
-### 2. Manage model components
-It provides access to the component manager and supports insertion and removal of model elements.
+That means the model is one of the main places where the simulator’s extensibility meets its execution meaning.
 
-### 3. Manage model data
-It provides access to queues, resources, variables, statistics collectors, and other model data structures.
+Related pages:
 
-### 4. Hold the future events list
-The model stores the list of future events that drives event-based execution.
-
-### 5. Provide entity creation and movement support
-The model is involved in creating entities and sending them to components.
-
-### 6. Provide parsing support
-Expressions used inside the model are evaluated through parser-related services exposed by the model.
-
-### 7. Provide access to simulation execution
-The model owns or exposes the `ModelSimulation` object that runs replications.
-
-### 8. Provide access to tracing and event notifications
-The model exposes tracing and event-manager infrastructure used by other parts of the platform.
+- [[Standard Components]]
+- [[Plugin System]]
 
 ---
 
-## Conceptual Structure of a Model
+## 4. Model and Model Data
 
-A good way to think about `Model` is as the **hub** of the platform.
+A model is also the place where model-level data definitions make sense.
 
-It connects:
-- **structure**: components and model data;
-- **behavior**: events and simulation execution;
-- **expressiveness**: parser and expressions;
-- **tooling**: tracing, event notifications, controls, responses.
+These may include structures related to queues, resources, variables, and other supporting definitions that are not merely transient runtime artifacts.
 
 ---
 
-## Components and Model Data
+## 5. Model and Execution
 
-A model includes at least two major internal universes:
+A model is not only a static structure. It is closely tied to execution logic.
 
-### Model components
-These are the process-oriented building blocks that define the flow of the model.
+The simulation lifecycle, runtime state progression, and event-driven semantics all depend on the relationship between the model and the execution engine.
 
-Examples:
-- Create
-- Delay
-- Seize
-- Release
-- Dispose
-- Decide
-- Process
-
-### Model data definitions
-These are the underlying objects that support the model but are not necessarily flow blocks.
-
-Examples:
-- Queue
-- Resource
-- Variable
-- StatisticsCollector
-- EntityType
-- Schedule
-- Formula
-
-This distinction is important because it reflects a deeper separation in the architecture:
-- components represent behavior in the process flow;
-- model data represents structured supporting information used by components.
-
----
-
-## Future Events List
-
-One of the most important responsibilities of `Model` is maintaining the **future events list**.
-
-This list:
-- stores the events scheduled to happen in the future;
-- is ordered chronologically;
-- drives the advancement of simulated time;
-- is used by `ModelSimulation` to determine the next event to process.
-
-In discrete-event simulation, this is one of the most important runtime structures in the whole system.
-
----
-
-## Entity Support
-
-The model is also responsible for entity-level operations such as:
-- creating entities;
-- removing entities;
-- sending entities to components.
-
-This matters because entities are not merely passive records. They are the dynamic objects that move through the model and trigger component behavior.
-
----
-
-## Controls and Responses
-
-The model also maintains concepts related to experimentation and analysis.
-
-### Controls
-These are model values that may be changed externally, typically for experimental design.
-
-### Responses
-These are outputs of the simulation that can be read and analyzed, such as statistics and performance measures.
-
-This makes the model useful not only for running a single simulation, but also for supporting broader simulation studies.
-
----
-
-## Persistence and Validation
-
-A model is not just executed. It also needs to be:
-- loaded;
-- saved;
-- checked for consistency;
-- cleared;
-- displayed or inspected.
-
-GenESyS gives `Model` explicit responsibilities in these areas.
-
-This reinforces the idea that a model is a structured software object, not merely a transient in-memory graph.
-
----
-
-## Relationship with Other Core Classes
-
-### `Model` and `ModelSimulation`
-`ModelSimulation` executes the simulation of a `Model`.
-
-### `Model` and `ModelComponent`
-The model contains and manages components.
-
-### `Model` and `Event`
-The model owns the future events list used for event-driven execution.
-
-### `Model` and `OnEventManager`
-The model exposes event-notification infrastructure.
-
-### `Model` and `Parser_if`
-The model provides expression parsing access to components and data definitions.
-
----
-
-## Why This Design Is Important
-
-By concentrating so many responsibilities in a structured and explicit `Model` object, GenESyS gains:
-
-- architectural clarity;
-- easier integration between subsystems;
-- explicit access points for simulation execution;
-- a strong foundation for plugins and extensions;
-- better support for teaching and inspection.
-
-The result is that the model is not just a passive container. It is the central operational abstraction of the platform.
-
----
-
-## What to Read Next
-
-Continue with:
+Related page:
 
 - [[ModelSimulation]]
+
+---
+
+## 6. Model and Events
+
+In an event-driven platform, the model is deeply connected to the existence and interpretation of events, future-event scheduling, and simulated-time progression.
+
+Related page:
+
 - [[Events and Future Events]]
+
+---
+
+## 7. Model and Observability
+
+A well-architected simulation platform benefits from the ability to observe model-related transitions, execution steps, and important lifecycle moments.
+
+That makes the model concept relevant not only to structure and execution, but also to debugging and inspection.
+
+Related pages:
+
+- [[OnEventManager]]
+- [[Tracing and Breakpoints]]
+
+---
+
+## 8. Model and Current Architecture
+
+The `Model` concept should be read as one of the architectural bridges between:
+
+- static description;
+- dynamic execution;
+- plugin-driven behavior;
+- and user-facing interaction.
+
+That makes it one of the best conceptual entry points into the simulator core.
+
+---
+
+## 9. How to Read This Concept Well
+
+A good way to understand the model is to ask:
+
+- What is being represented?
+- What belongs to the model structure?
+- What belongs to runtime execution?
+- What belongs to plugin semantics?
+- How do these concerns meet in one coherent abstraction?
+
+These questions usually lead to a much stronger understanding than a purely class-local reading.
+
+---
+
+## 10. Relationship with Other Pages
+
+This page should be read together with:
+
+- [[Core Architecture]]
+- [[ModelSimulation]]
+- [[Events and Future Events]]
+- [[Plugin System]]
 - [[Simulation Concepts in GenESyS]]
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[ModelSimulation]]
+2. [[Events and Future Events]]
+3. [[OnEventManager]]
+4. [[Simulation Concepts in GenESyS]]
