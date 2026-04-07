@@ -1,171 +1,126 @@
 # Repository Projects
 
-This page explains how to interpret the idea of “projects” in the GenESyS repository **today**, after the migration to a root-centered CMake workflow.
+This page clarifies how the word **project** should be interpreted in the GenESyS repository **today**.
 
 > **Important**
 >
-> This page should no longer be read as if `projects/` were the primary build entry point for the current repository.
+> This is **not** the best first page for newcomers.
 >
-> The current repository is built primarily from the root-level:
+> If you want the current structure or current build flow, prefer:
 >
-> - `CMakeLists.txt`
-> - `CMakePresets.json`
+> - [[Repository Overview]]
+> - [[Build and Run]]
 
 ---
 
 ## Why This Page Exists
 
-Historically, many long-lived repositories accumulate IDE-oriented and workflow-oriented project structures over time.
+GenESyS is a long-lived technical repository.
 
-GenESyS is such a repository.
+In long-lived repositories, words such as **project** often accumulate multiple meanings over time:
 
-That means the word **project** may refer to different things depending on historical context:
+- older IDE-oriented project structures;
+- historical build organization;
+- conceptual subprojects inside the codebase;
+- or the repository as a whole software project.
 
-- IDE-oriented project artifacts from earlier workflows;
-- conceptual project organization for developers;
-- or the broader repository organization as a software project.
-
-This page exists to disambiguate those meanings.
+This page exists to prevent confusion between those meanings.
 
 ---
 
-## 1. The Current Situation
+## 1. The Most Important Current Fact
 
-For the current repository, the most important fact is:
+For the current repository, the main build workflow is **not** centered on a `projects/` directory.
 
-**the main build workflow is no longer centered on a `projects/` directory.**
+The repository is now built primarily from the root-level:
 
-Instead, the repository is now driven from the root by CMake and presets.
+- `CMakeLists.txt`
+- `CMakePresets.json`
 
-So if you want to build, test, or understand the current codebase operationally, you should start from:
-
-- [[Build and Run]]
-- [[Repository Overview]]
-
-rather than from any older project directory logic.
+So if your goal is to build, test, or understand the current codebase operationally, start with [[Build and Run]], not with historical notions of project folders.
 
 ---
 
 ## 2. Historical Meaning of “Projects”
 
-In older documentation or in older repository states, “projects” may have referred to:
+In earlier documentation or earlier repository states, “projects” may have referred to:
 
 - IDE project files;
-- specific build-system support files;
-- older organization strategies used to open or build the code;
-- experimental or environment-specific organization mechanisms.
+- build-support artifacts;
+- older environment-specific organization;
+- older opening/building workflows.
 
-Those meanings are not necessarily wrong historically, but they are no longer the best way to interpret the current repository.
+Those meanings may still matter historically, but they no longer define the current repository workflow.
 
 ---
 
 ## 3. Modern Interpretation
 
-Today, the best interpretation of “repository projects” in GenESyS is:
+Today, the most useful interpretation of “repository projects” in GenESyS is architectural rather than directory-centric.
 
-- **the repository as a software project**, organized into coherent subsystems;
-- optional front-end applications;
-- supporting assets;
-- examples;
-- and verification infrastructure.
+That means reading the repository as a composition of subsystem-level concerns:
 
-In other words, the useful modern meaning is architectural and workflow-oriented, not merely directory-oriented.
+- kernel;
+- parser;
+- plugins;
+- application layers;
+- tests;
+- models and examples.
+
+This interpretation matches the current repository much better than a legacy IDE-project-centered view.
 
 ---
 
-## 4. What Should Be Considered Primary Now
+## 4. What Should Be Treated as Primary
 
-When working with the current repository, treat the following as primary:
+For the current repository, treat these as primary:
 
 - the root build files;
 - the `source/` tree;
-- preset-based build workflows;
-- the separation between kernel, parser, plugins, applications, and tests.
+- the separation between kernel, parser, plugins, applications, and tests;
+- the preset-based build workflow.
 
-This is now more important than older notions of IDE-centric project organization.
-
----
-
-## 5. What Should Be Considered Legacy or Secondary
-
-Treat the following with caution:
-
-- old references that tell you to start from `projects/`;
-- old build instructions that ignore root-level CMake;
-- older IDE-only assumptions;
-- historical organization notes that no longer match the present source tree.
-
-This does not make the old material useless, but it does make it **secondary** to the current repository reality.
-
----
-
-## 6. Repository as a Multi-Subsystem Project
-
-The current repository is better understood as a composition of subsystem-level projects:
-
-- **kernel project**
-- **parser project**
-- **plugin project**
-- **application-layer projects**
-- **test project**
-- **example-model assets**
-
-That is a more accurate and current view than a directory-centered notion of “projects”.
-
-Related pages:
-
-- [[Repository Overview]]
-- [[Core Architecture]]
-- [[Developer Guide]]
-
----
-
-## 7. If You Are Opening the Repository in an IDE
-
-If you are using an IDE, the modern recommendation is not “find the old project folder and open that”.
-
-Instead, prefer:
-
-- opening the repository through CMake support in the IDE;
-- using the root `CMakeLists.txt`;
-- using presets where supported.
-
-This aligns the IDE workflow with the current repository truth.
-
-For operational details, see [[Build and Run]].
-
----
-
-## 8. If You Are Maintaining Old Documentation
-
-When maintaining older pages or onboarding notes, revise any wording that implies:
-
-- `projects/` is the main build entry point;
-- old project files are the authoritative workflow;
-- current development should start from a legacy directory organization.
-
-When possible, redirect readers to:
+For these topics, the primary pages are:
 
 - [[Build and Run]]
 - [[Repository Overview]]
-- [[Developer Guide]]
+- [[Core Architecture]]
 
 ---
 
-## 9. Relationship with Other Pages
+## 5. What Should Be Treated as Secondary
 
-This page is not the best starting point for newcomers.
+Treat the following as secondary or historical:
 
-It is mainly useful for clarifying the difference between:
+- older instructions that begin in `projects/`;
+- older IDE-only build assumptions;
+- old wording that presents repository “projects” as the main operational truth.
 
-- historical repository organization;
-- and the current repository workflow.
+This material may still be historically informative, but it should not guide current onboarding.
 
-For a modern structural view, prefer [[Repository Overview]].
+---
 
-For practical build instructions, prefer [[Build and Run]].
+## 6. When This Page Is Useful
+
+This page is useful mainly in these situations:
+
+- when older documentation mentions project folders and you need disambiguation;
+- when onboarding someone who has seen historical repository layouts;
+- when revising wiki text that still uses the word “project” ambiguously.
+
+It is not intended as the main entry point for new users or new developers.
+
+---
+
+## 7. Relationship with Other Pages
+
+For a current structural view, prefer [[Repository Overview]].
+
+For the practical current workflow, prefer [[Build and Run]].
 
 For contributor workflow, prefer [[Developer Guide]].
+
+For the broader architecture, prefer [[Core Architecture]].
 
 ---
 
@@ -176,3 +131,4 @@ After this page, the most natural next reading is:
 1. [[Repository Overview]]
 2. [[Build and Run]]
 3. [[Developer Guide]]
+4. [[Core Architecture]]
