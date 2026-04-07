@@ -1,211 +1,180 @@
 # Autoloaded Plugins
 
-GenESyS includes an explicit list of plugins intended to be auto-loaded, stored in:
+This page explains how to interpret the autoloaded plugin landscape in the current GenESyS repository.
+
+One of the most revealing files in the repository is:
 
 - `autoloadplugins.txt`
 
-This file is one of the clearest sources for understanding the current functional scope of the platform.
-
-It shows that GenESyS is not limited to a small set of discrete-event components.  
-Instead, it already includes plugins from several areas.
+That file gives a practical view of the plugin ecosystem associated with the platform.
 
 ---
 
-## Why This File Matters
+## 1. Why This Page Matters
 
-`autoloadplugins.txt` is useful because it helps answer questions such as:
+A plugin-oriented simulator is often understood most quickly by looking at the set of extensions it is prepared to recognize or load.
 
-- what is available out of the box;
-- which modeling domains are already present in the repository;
-- how broad the plugin ecosystem is;
-- which components are central enough to be auto-loaded.
+In GenESyS, the autoloaded plugin list is useful because it reveals:
 
-For anyone trying to understand GenESyS quickly, this file is worth reading early.
-
----
-
-## Major Plugin Categories
-
-A useful way to understand the autoloaded plugins is by grouping them conceptually.
+- the breadth of modeling capabilities;
+- the architectural role of plugins;
+- the fact that GenESyS is multi-domain rather than narrowly specialized.
 
 ---
 
-## 1. Discrete-Event Simulation Components
+## 2. What the List Tells Us
 
-These are the most immediately recognizable process-oriented simulation components.
+The autoloaded plugin list includes families associated with:
 
-Examples include:
+- process-oriented and discrete-event modeling;
+- queueing and service-system modeling;
+- control and modal-state structures;
+- differential equations and numerical support;
+- Markov and stochastic structures;
+- cellular automata;
+- circuit / SPICE / electronic modeling;
+- digital logic;
+- and other specialized behaviors.
 
-- `create.so`
-- `dispose.so`
-- `delay.so`
-- `process.so`
-- `seize.so`
-- `release.so`
-- `queue.so`
-- `resource.so`
-- `record.so`
-- `decide.so`
-- `assign.so`
-- `batch.so`
-- `separate.so`
-- `hold.so`
-- `signal.so`
-- `route.so`
-- `station.so`
-- `enter.so`
-- `leave.so`
-- `store.so`
-- `unstore.so`
-- `start.so`
-- `stop.so`
-
-These plugins strongly indicate that discrete-event simulation is a central use case of the platform.
+This is a strong signal that GenESyS is intended to host multiple modeling paradigms.
 
 ---
 
-## 2. Data and Utility Plugins
+## 3. Standard Discrete-Event / Process-Flow Plugins
 
-These support model-data and utility functions.
+The list includes many names associated with standard process-oriented modeling flows, such as constructs related to:
 
-Examples include:
+- create
+- delay
+- dispose
+- process
+- queue
+- resource
+- seize
+- release
+- route
+- station
+- storage
+- variable
+- record
+- decide
+- assign
+- batch
+- separate
+- hold
+- signal
 
-- `variable.so`
-- `formula.so`
-- `file.so`
-- `write.so`
-- `set.so`
-- `label.so`
-- `search.so`
+These are especially relevant to readers who want to understand the standard modeling vocabulary of the simulator.
 
-These plugins support richer model construction and runtime behavior.
+Related page:
 
----
-
-## 3. Queueing and Resource-Related Plugins
-
-Some plugins are directly tied to queueing and service-system logic.
-
-Examples include:
-
-- `queue.so`
-- `resource.so`
-- `schedule.so`
-- `storage.so`
-- `buffer.so`
-
-These are especially important in discrete-event simulation models involving waiting lines, service capacity, and scheduling.
+- [[Standard Components]]
 
 ---
 
-## 4. Logic / FSM / EFSM Plugins
+## 4. State-Oriented and Control-Oriented Plugins
 
-The auto-loaded list also includes plugins related to finite-state and logical modeling.
+The autoloaded list also contains plugin names associated with:
 
-Examples include:
+- EFSM
+- FSM
+- modal models
+- default modal behavior
 
-- `efsm.so`
-- `efsmData.so`
-- `fsm_state.so`
-- `fsm_transition.so`
-- `fsm_modalmodel.so`
-- `defaultmodalmodel.so`
+This indicates that GenESyS is not restricted to only classical process-flow simulation.
 
-This indicates that GenESyS supports more than classic DES-style blocks.
+Related pages:
 
----
-
-## 5. Cellular Automata Plugins
-
-The list includes:
-
-- `cellularautomata.so`
-
-This is a strong sign that the platform can support grid/cellular local-interaction models in addition to event-driven process models.
+- [[Modeling Domains]]
+- [[Simulation Concepts in GenESyS]]
 
 ---
 
-## 6. Differential Equations and Numerical/Dynamic Plugins
+## 5. Numerical / Differential / Dynamic Plugins
 
-Examples include:
+The plugin list includes names associated with:
 
-- `diffequations.so`
-- `lsode.so`
-- `octave.so`
+- differential equations
+- LSODE
+- formulas
+- schedules
+- Octave integration
 
-This suggests support or intended support for continuous/dynamic-system-related capabilities.
-
----
-
-## 7. Markov and Stochastic-Structure Plugins
-
-The list includes:
-
-- `markovchain.so`
-
-This points to support for stochastic-structure modeling beyond standard event scheduling.
+This suggests the platform is designed to accommodate dynamic and numerical modeling beyond purely event-driven structures.
 
 ---
 
-## 8. Circuit / SPICE / Electronic Modeling Plugins
+## 6. Stochastic / Analytical Plugins
 
-A large group of plugins is related to circuit-like or SPICE-like modeling.
-
-Examples include:
-
-- `spicecircuit.so`
-- `spicenode.so`
-- `spicerunner.so`
-- `resistor.so`
-- `capacitor.so`
-- `diode.so`
-- `pmos.so`
-- `nmos.so`
-- `vsource.so`
-- `vpulse.so`
-- `vsine.so`
-
-This is particularly important because it shows the platform reaching into domains beyond traditional queue/service-system simulation.
+The presence of entries such as Markov-related plugins indicates support for stochastic structural modeling beyond the narrowest interpretation of process-flow simulation.
 
 ---
 
-## 9. Digital Logic Gate Plugins
+## 7. Cellular Automata
 
-Examples include:
-
-- `not.so`
-- `nor.so`
-- `or.so`
-- `and.so`
-- `nand.so`
-- `xor.so`
-- `xnor.so`
-
-These plugins indicate that logic-oriented and digital-system-related abstractions are part of the plugin ecosystem.
+The autoloaded list includes cellular automata support, further confirming the multi-paradigm character of the platform.
 
 ---
 
-## What This Tells Us About GenESyS
+## 8. Circuit / SPICE / Electronic Plugins
 
-The set of auto-loaded plugins reveals that GenESyS is:
+The plugin list includes names associated with:
 
-- not just a fixed discrete-event simulator;
-- not limited to queueing and service systems;
-- designed to accommodate multiple modeling paradigms;
-- a strong candidate for experimentation with hybrid and multi-domain architectures.
+- SPICE circuit structure;
+- SPICE nodes and runners;
+- resistors, capacitors, diodes;
+- PMOS / NMOS;
+- sources and waveform generators;
+- digital logic gates.
 
-This is one of the strongest pieces of evidence that the platform is truly “generic and expansible.”
+This is one of the clearest signs that GenESyS extends into circuit and electronic-system-oriented modeling.
 
 ---
 
-## Suggested Next Steps for Readers
+## 9. Why This Breadth Is Important
 
-If you want to understand the plugin architecture, continue with:
+The breadth of the autoloaded list matters because it shows that GenESyS is not just a simulator for one narrow use case.
+
+Instead, it is an extensible platform that can host different modeling families over a shared core.
+
+That has implications for:
+
+- teaching;
+- research;
+- extensibility;
+- and architectural study.
+
+---
+
+## 10. How to Use This Page
+
+This page is best used as a **catalog-reading guide**, not as a replacement for plugin-specific or domain-specific documentation.
+
+If you are reading the plugin list, try to classify each name into one of these questions:
+
+- Is this a standard component?
+- Is this domain-specific?
+- Is this execution-oriented, data-oriented, or support-oriented?
+- Which modeling family does it belong to?
+
+---
+
+## 11. Relationship with Other Pages
+
+This page should be read together with:
 
 - [[Plugin System]]
 - [[Anatomy of a Plugin]]
 - [[Standard Components]]
-
-If you want to understand the broader implications of this variety, continue with:
-
 - [[Modeling Domains]]
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[Standard Components]]
+2. [[Modeling Domains]]
+3. [[Plugin System]]
+4. [[Models and Examples]]
