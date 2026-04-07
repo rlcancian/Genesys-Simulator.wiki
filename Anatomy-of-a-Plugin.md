@@ -1,224 +1,172 @@
 # Anatomy of a Plugin
 
-This page explains how a typical GenESyS plugin is structured.
+This page explains how to think about the internal structure and responsibilities of a plugin in GenESyS.
 
-The goal is not to document every plugin in the repository, but to show the **common architectural pattern** that plugin authors and developers should recognize.
-
-A good reference example is a component plugin such as **Create**, because it shows most of the typical pieces:
-- metadata;
-- instance creation;
-- property setup;
-- core behavior;
-- validation;
-- persistence;
-- internal attached data.
+It is intentionally conceptual rather than tied to a single historical implementation detail, because the point of this page is to help readers understand **what a plugin is architecturally**.
 
 ---
 
-## Why This Page Matters
+## 1. Why Plugin Anatomy Matters
 
-If you want to:
-- understand how built-in components work;
-- add a new component;
-- extend the platform;
-- study the software architecture of GenESyS;
+In a plugin-oriented simulator, extensibility works only if plugins are more than arbitrary code fragments.
 
-then understanding the anatomy of a plugin is essential.
+A plugin needs to participate coherently in the platform.
 
----
+That means a good GenESyS plugin should be understood through its relationship to:
 
-## Typical Responsibilities of a Plugin
-
-A plugin usually needs to provide:
-
-1. **A plugin class**
-2. **A way to create new instances**
-3. **Plugin metadata**
-4. **Its runtime behavior**
-5. **Persistence support**
-6. **Validation logic**
-7. **Optional internal data or statistics**
-8. **Dependency declarations**
-
-Not every plugin is identical, but this is a good baseline.
+- the model;
+- execution semantics;
+- parser support when relevant;
+- the kernel contract;
+- observability and debugging flows.
 
 ---
 
-## 1. Class Definition
+## 2. A Plugin Is Not Just a File
 
-A plugin is usually implemented as a class, often derived from a component-related base class such as a source, sink, or general model component class.
+A plugin is best understood as a structured extension unit.
 
-This class is where the plugin’s behavior lives.
+It typically involves:
 
-Examples of what it may define:
-- configuration fields;
-- properties;
-- runtime methods;
-- validation methods;
-- persistence methods;
-- internal-data setup.
+- declared identity or metadata;
+- a role in the simulator;
+- interaction with model structures;
+- interaction with runtime behavior;
+- and a clear conceptual responsibility.
 
----
-
-## 2. New Instance Support
-
-A plugin usually needs a static factory-like function that allows the platform to create an instance of the plugin.
-
-This is necessary because the plugin system must be able to instantiate the component without hardwiring creation logic into the kernel.
-
-Typical role:
-- create a new plugin instance for a specific model;
-- optionally assign a name;
-- return it as a model-data or component abstraction.
+For that reason, plugin anatomy should be read as part of system architecture, not only as coding pattern.
 
 ---
 
-## 3. Plugin Metadata
+## 3. Conceptual Elements of a Plugin
 
-A plugin also needs metadata so the platform can understand what the plugin is.
+A useful way to analyze a plugin is to ask:
 
-Metadata typically includes:
-- plugin name/type;
-- instance creation hooks;
-- whether the plugin is a source or sink;
-- input/output constraints;
-- dependencies;
-- help/description text.
+### What is its purpose?
+Does it create behavior, hold model data, transform execution flow, or support a domain-specific construct?
 
-This information is usually collected in a `PluginInformation` object or equivalent structure.
+### What does it attach to?
+Does it connect to components, model data, parser semantics, or runtime events?
 
-Without metadata, the platform would not know how to treat the plugin properly.
+### What does it require from the kernel?
+Does it depend on simulated time, events, entities, parser evaluation, or model-level services?
 
----
-
-## 4. Runtime Behavior
-
-The core behavior of the plugin is usually implemented in a dispatch-oriented method, often something like:
-
-- `_onDispatchEvent(...)`
-
-This is where the plugin defines what happens when the relevant event reaches that component.
-
-Examples:
-- Create may create and schedule new entities;
-- Delay may schedule future completion;
-- Seize may try to allocate a resource;
-- Release may free capacity and continue waiting flow;
-- Dispose may remove an entity.
-
-This is the operational heart of the component.
+### What kind of modeling concern does it implement?
+Is it general-purpose, standard, or domain-specific?
 
 ---
 
-## 5. Property and Parameter Setup
+## 4. Plugins and the Model
 
-A plugin usually needs configurable properties.
+A plugin should never be analyzed in isolation from the model.
 
-These properties may correspond to:
-- time expressions;
-- references to model data;
-- schedules;
-- formulas;
-- conditions;
-- reporting options.
+Its real meaning comes from the way it contributes to:
 
-Property setup is important because it makes the plugin configurable inside the model, rather than a fixed hardcoded behavior.
+- model structure;
+- execution flow;
+- model data relationships;
+- and semantic interpretation.
 
----
-
-## 6. Validation
-
-A plugin should usually be able to validate itself.
-
-Typical validation concerns include:
-- missing references;
-- invalid expressions;
-- inconsistent configuration;
-- unsupported combinations of parameters.
-
-This is important because GenESyS performs model checking before simulation starts.
-
-A plugin that cannot validate itself would weaken the platform’s consistency checking.
+For model-centered reading, see [[Model]].
 
 ---
 
-## 7. Persistence Support
+## 5. Plugins and Execution
 
-A plugin usually needs to support model saving/loading.
+Many plugins matter because they influence the execution of a simulation model.
 
-This typically involves methods related to:
-- loading fields from persistence records;
-- saving fields;
-- optionally deciding whether to save default values.
+That means their anatomy should often be read together with:
 
-Persistence matters because plugins must survive beyond a single in-memory execution.
+- event progression;
+- time progression;
+- simulation control;
+- replications and runtime state.
 
----
+Related pages:
 
-## 8. Internal and Attached Data
-
-Some plugins create additional internal data automatically.
-
-Examples:
-- counters;
-- statistics collectors;
-- attached data definitions;
-- derived internal structures.
-
-This is common when a component needs to collect statistics about its own behavior without forcing the user to create everything manually.
+- [[ModelSimulation]]
+- [[Events and Future Events]]
 
 ---
 
-## 9. Dependency Declaration
+## 6. Plugins and Expressions
 
-A plugin may depend on other plugins or model-data types.
+Some plugins depend on expression evaluation, formula interpretation, or parser-mediated semantics.
 
-For example, a Create-like plugin may depend on:
-- formula support;
-- schedule support;
-- entity-type support;
-- parser integration.
+That means plugin anatomy can also include semantic coupling to expression infrastructure.
 
-Declaring dependencies makes the plugin ecosystem more robust and easier to reason about.
+Related page:
+
+- [[Parser and Expressions]]
 
 ---
 
-## Typical Plugin Structure Summary
+## 7. Plugin Metadata and Discoverability
 
-A useful mental checklist for a plugin is:
+In an extensible platform, plugins need to be understandable and discoverable.
 
-- What class implements it?
-- How is a new instance created?
-- What metadata describes it?
-- What happens when it is dispatched?
-- What properties does it expose?
-- How does it validate itself?
-- How does it save/load itself?
-- Does it create internal data?
-- What dependencies does it have?
+That usually means they expose some form of identity, classification, or registration role within the simulator ecosystem.
 
-If you can answer those questions, you usually understand the plugin.
+This is one reason the plugin system is easier to understand when read alongside the plugin catalog and the autoload landscape.
 
----
-
-## Why This Architecture Is Good
-
-This plugin structure helps GenESyS remain:
-
-- extensible;
-- modular;
-- inspectable;
-- suitable for teaching;
-- suitable for experimentation.
-
-The kernel stays relatively general, while plugin classes encapsulate modeling semantics.
-
----
-
-## What to Read Next
-
-Continue with:
+Related pages:
 
 - [[Plugin System]]
+- [[Autoloaded Plugins]]
+
+---
+
+## 8. Standard vs Specialized Plugins
+
+A useful distinction is:
+
+### Standard plugins
+Common building blocks used in frequently encountered modeling flows.
+
+### Specialized plugins
+Extensions aimed at specific domains, experimental purposes, or broader modeling families.
+
+This distinction helps readers decide whether a plugin is part of the “everyday vocabulary” of GenESyS or part of a more specialized branch of the platform.
+
+Related pages:
+
 - [[Standard Components]]
-- [[Developer Guide]]
+- [[Modeling Domains]]
+
+---
+
+## 9. How to Read a Plugin Well
+
+When reading or implementing a plugin, ask:
+
+1. What simulator concept does it represent?
+2. What model responsibility does it have?
+3. What runtime effect does it create?
+4. What kernel services does it depend on?
+5. What observability or debugging implications does it have?
+6. Is it standard or domain-specific?
+
+These questions are usually more useful than reading the class declaration alone.
+
+---
+
+## 10. Relationship with Other Pages
+
+This page is about the **structure and reasoning** of plugins.
+
+For the larger system view, see [[Plugin System]].
+
+For catalog-style breadth, see [[Autoloaded Plugins]].
+
+For practically common building blocks, see [[Standard Components]].
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[Plugin System]]
+2. [[Autoloaded Plugins]]
+3. [[Standard Components]]
+4. [[Modeling Domains]]
