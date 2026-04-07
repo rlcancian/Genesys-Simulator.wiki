@@ -1,166 +1,164 @@
 # Plugin System
 
-The plugin system is one of the most important architectural features of GenESyS.
+This page explains the role of the plugin system in the current GenESyS architecture.
 
-It is what makes the platform **expansible**.
-
-Instead of forcing all modeling behavior into a single monolithic kernel, GenESyS allows new functionality to be introduced through plugins. This makes it possible to support multiple modeling styles, new components, and even domain-specific capabilities without redesigning the whole simulator.
+Plugins are not an afterthought in GenESyS. They are one of the central architectural mechanisms through which the simulator becomes extensible and multi-domain.
 
 ---
 
-## Why Plugins Are Central in GenESyS
+## 1. Why the Plugin System Matters
 
-Plugins are not just optional extras in GenESyS.  
-They are part of the project’s identity.
+Without a plugin system, a simulator tends to be limited to whatever capabilities were compiled directly into a fixed core.
 
-The repository includes an explicit auto-loading list in `autoloadplugins.txt`, which already contains many plugins across different domains, including:
+GenESyS takes a different approach.
 
-- discrete-event simulation components;
-- queue/resource-related functionality;
-- FSM/EFSM;
+Its architecture separates:
+
+- reusable core execution infrastructure;
+- expression and parser support;
+- extensible modeling behavior;
+- application layers.
+
+The plugin system is what allows the platform to acquire modeling breadth without turning the kernel into a monolithic accumulation of domain-specific logic.
+
+---
+
+## 2. Current Repository Placement
+
+The current plugin source code is organized under:
+
+- `source/plugins`
+
+This is the main source area for plugin-related code in the current repository.
+
+From the build perspective, the root CMake workflow includes the plugin area as one of the main subsystems of the repository.
+
+For the structural context, see [[Repository Overview]].
+
+---
+
+## 3. Current Build View of Plugins
+
+The current build graph treats plugins as a dedicated subsystem.
+
+At a high level, the current plugin build includes at least:
+
+- plugin data-related build pieces;
+- plugin component-related build pieces;
+- aggregate plugin libraries used by the rest of the platform.
+
+This reflects the fact that plugins are not merely examples. They are part of the platform architecture.
+
+For build details, see [[Build and Run]].
+
+---
+
+## 4. What the Plugin System Enables
+
+The plugin system enables GenESyS to support:
+
+- standard simulation components;
+- model-data constructs;
+- domain-specific extensions;
+- multiple modeling families;
+- architectural experimentation.
+
+This is one of the main reasons GenESyS should be understood as a platform rather than a narrowly scoped simulator.
+
+---
+
+## 5. Plugins and the Kernel
+
+Plugins should not be understood as completely independent of the kernel.
+
+Instead, they operate in relation to:
+
+- core simulation semantics;
+- model structures;
+- events and time progression;
+- parser support;
+- execution and observability contracts.
+
+That means plugin design is meaningful only when read together with the core architecture.
+
+Related pages:
+
+- [[Core Architecture]]
+- [[Model]]
+- [[ModelSimulation]]
+- [[Parser and Expressions]]
+
+---
+
+## 6. Plugins and Modeling Breadth
+
+One of the clearest signs of the breadth of the plugin system is the set of plugin families associated with the repository, including areas such as:
+
+- discrete-event and process-oriented components;
+- queues, resources, and routing;
+- FSM / EFSM / modal-model structures;
 - cellular automata;
 - differential equations;
-- Markov chains;
-- SPICE/circuit-oriented elements;
-- logic gates and support structures.
+- stochastic / Markov-related structures;
+- SPICE / circuit-related elements;
+- digital logic elements;
+- hybrid combinations.
 
-This shows that GenESyS is intended to grow through plugins.
+Related page:
 
----
-
-## What a Plugin Can Do
-
-A plugin can provide one or more of the following:
-
-- a new model component;
-- a new model data definition;
-- a new behavior in the process flow;
-- a new expression-language function;
-- a new modeling abstraction;
-- new metadata used by the simulator and interfaces.
-
-This makes plugins a very powerful extension mechanism.
+- [[Modeling Domains]]
 
 ---
 
-## Why This Matters
+## 7. Plugins and Standard Components
 
-With plugins, the platform can evolve in several ways:
+Not all plugins are equally specialized.
 
-### 1. New simulation components
-Example: Create, Delay, Dispose, Seize, Release.
+Some of them correspond to the standard, commonly used modeling building blocks of the platform. Others exist to support more specialized domains or experiments.
 
-### 2. New model-data objects
-Example: queues, resources, schedules, formulas, variables.
+This distinction matters for readers who want to move from general platform understanding toward concrete modeling practice.
 
-### 3. New modeling domains
-Example: cellular automata, logic/FSM, differential equations, circuit modeling.
+Related pages:
 
-### 4. New expression semantics
-Plugins may extend the parser-supported language.
+- [[Standard Components]]
+- [[Autoloaded Plugins]]
+- [[Models and Examples]]
 
 ---
 
-## Static and Dynamic Aspects
+## 8. Plugins and Developer Workflow
 
-The plugin system may be used in more than one mode depending on development/build choices.
+If you are implementing or changing plugins, you should think about:
 
-Conceptually, the platform supports the idea that:
-- plugins may be connected more dynamically;
-- some development workflows may compile plugin functionality together with the broader project;
-- plugin metadata still matters even when the loading strategy varies.
+- which architectural layer the logic belongs to;
+- how the plugin relates to model semantics;
+- whether the behavior belongs in the core or in an extension;
+- whether the plugin is domain-specific or generally reusable.
 
-This is one reason plugin architecture is useful for both development and deployment contexts.
+For contribution-oriented guidance, see [[Developer Guide]].
 
----
-
-## Plugin Metadata
-
-A plugin needs more than just code.
-
-To participate in the platform properly, it typically needs metadata such as:
-- plugin type name;
-- instance creation support;
-- input/output constraints;
-- dependencies;
-- descriptive information;
-- source/sink flags when relevant.
-
-This is important because the simulator and tools need to understand not only how to execute the plugin, but also how to classify and present it.
+For implementation structure, see [[Anatomy of a Plugin]].
 
 ---
 
-## Dependencies Between Plugins
+## 9. Relationship with Other Pages
 
-Some plugins depend on others.
+This page gives the architectural overview of the plugin system.
 
-For example, a component may depend on:
-- formula support;
-- schedule support;
-- queue or resource-related infrastructure;
-- parser extensions;
-- other model-data definitions.
+For more specific reading, continue with:
 
-This means the plugin system is not just a flat list of isolated modules.  
-It is a dependency-aware extension ecosystem.
-
----
-
-## Auto-Loaded Plugins
-
-The file `autoloadplugins.txt` gives a direct view of the plugins meant to be auto-loaded.
-
-This makes the extension architecture visible at repository level and helps answer questions like:
-- what functionality already exists;
-- what domains are already represented;
-- how broad the platform scope is.
-
-For a categorized view, see [[Autoloaded Plugins]].
-
----
-
-## Plugins and the Kernel
-
-Plugins do not replace the kernel.  
-Instead, they rely on it.
-
-The kernel provides:
-- model representation;
-- simulation execution;
-- event-driven timing;
-- parser access;
-- model data support;
-- event notifications.
-
-Plugins provide:
-- specialized model behavior;
-- domain-specific semantics;
-- new user-visible building blocks.
-
-This separation is one of the strongest architectural ideas in GenESyS.
-
----
-
-## Why This Design Is Good
-
-A plugin architecture gives GenESyS several advantages:
-
-- easier extension;
-- better separation of concerns;
-- cleaner research experimentation;
-- support for multiple modeling domains;
-- reduced pressure to overcomplicate the kernel.
-
-This is especially valuable in a platform used for education and research.
-
----
-
-## What to Read Next
-
-Continue with:
-
+- [[Anatomy of a Plugin]]
 - [[Autoloaded Plugins]]
 - [[Standard Components]]
-- [[Anatomy of a Plugin]]
 - [[Modeling Domains]]
-- [[Developer Guide]]
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[Anatomy of a Plugin]]
+2. [[Autoloaded Plugins]]
+3. [[Standard Components]]
+4. [[Modeling Domains]]
