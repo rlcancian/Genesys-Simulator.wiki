@@ -1,105 +1,103 @@
 # Docker Support
 
-The repository includes a top-level `docker/` directory, which indicates support for container-based workflows.
+This page explains how to interpret Docker-related support in the current GenESyS repository.
 
-This page explains why Docker support matters in GenESyS and how to think about it conceptually.
-
----
-
-## Why Docker Matters Here
-
-Simulation platforms often depend on:
-- compiler toolchains;
-- build tools;
-- project configuration;
-- plugin-related runtime expectations;
-- environment-specific assumptions.
-
-Docker support helps reduce friction in those areas by offering:
-- reproducible environments;
-- cleaner onboarding;
-- separation from host-machine configuration;
-- easier experimentation with controlled setups.
+> **Important**
+>
+> Docker support exists in the repository, but it should not be confused with the primary build workflow.
+>
+> The primary current build workflow is the root-level CMake workflow described in [[Build and Run]].
 
 ---
 
-## Typical Uses of Docker in GenESyS
+## Why This Page Matters
 
-The Docker-related material is especially useful for:
+A long-lived technical repository may include container-related assets for reasons such as:
 
-### 1. Reproducible builds
-Ensuring the platform builds the same way across machines.
+- reproducibility;
+- environment isolation;
+- onboarding convenience;
+- experimental workflows;
+- or deployment support.
 
-### 2. Development setup
-Avoiding local environment drift.
-
-### 3. Teaching and onboarding
-Helping new users run the software without fully recreating a complex local toolchain.
-
-### 4. Safer experimentation
-Trying build or runtime changes without affecting the host environment too much.
+GenESyS includes a `docker/` area, which signals that container-oriented support exists in the repository.
 
 ---
 
-## Docker Is Not the Only Workflow
+## 1. Docker Is Not the Main Entry Point
 
-It is important to understand that Docker support complements the project; it does not replace all other workflows.
+The most important current fact is:
 
-You may still prefer:
-- local builds;
-- IDE/project-based workflows;
-- direct source-level development.
+**Docker is not the main required entry point for understanding or building the repository.**
 
-Docker is best seen as one supported path among several.
+The main build entry points are still:
 
-See also:
-- [[Build and Run]]
-- [[Repository Projects]]
+- `CMakeLists.txt`
+- `CMakePresets.json`
+
+So readers should not start from Docker unless they have a reason to use a containerized workflow.
 
 ---
 
-## When Docker Is a Good Choice
+## 2. What Docker Support Is Good For
 
-Use Docker if:
-- local dependency setup is inconvenient;
-- you want a reproducible environment;
-- you want to isolate the build;
-- you want a predictable starting point for development or experimentation.
+Docker support is useful when you want:
 
-You may not need Docker if:
-- you already have a working local setup;
-- you are integrating the project deeply into your own native development workflow.
+- stronger environment isolation;
+- more reproducible setup conditions;
+- a cleaner boundary between host system and simulator dependencies;
+- or a more controlled experimentation environment.
 
 ---
 
-## Things to Keep in Mind
+## 3. Docker and the Current Build
 
-Even with Docker, you still need to understand:
+Even in a containerized workflow, the current repository should still be built according to the current root-level build structure.
 
-- the repository structure;
-- the plugin architecture;
-- where models live;
-- how project/build artifacts are organized.
-
-Docker can simplify environment management, but it does not replace architectural understanding.
+That means Docker should be thought of as an **execution environment choice**, not as a replacement for the current repository architecture.
 
 ---
 
-## Recommended Companion Pages
+## 4. Docker and Development
 
-If you are using Docker, also read:
+For developers, Docker can be helpful if:
+
+- your host environment is unstable or inconsistent;
+- you want to isolate toolchain dependencies;
+- you want a reproducible setup for repeated testing.
+
+For general contributor onboarding, however, [[Build and Run]] and [[Developer Guide]] should still be treated as the primary documentation.
+
+---
+
+## 5. Docker and Documentation Risk
+
+A common documentation mistake is to present Docker as if it were:
+
+- the only supported route;
+- the main conceptual entry point;
+- or a substitute for understanding the repository itself.
+
+That would be misleading.
+
+Docker is a support mechanism, not the core identity of the repository.
+
+---
+
+## Relationship with Other Pages
+
+This page should be read together with:
 
 - [[Build and Run]]
 - [[Repository Overview]]
-- [[Plugin System]]
-- [[FAQ]]
+- [[Developer Guide]]
 
 ---
 
-## What to Read Next
+## Suggested Next Reading
 
-Continue with:
+After this page, the most natural next reading is:
 
-- [[Build and Run]]
-- [[Repository Projects]]
-- [[FAQ]]
+1. [[Build and Run]]
+2. [[Repository Overview]]
+3. [[Developer Guide]]
