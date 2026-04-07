@@ -2,59 +2,68 @@
 
 Welcome to the **GenESyS** wiki.
 
-GenESyS (**Ge**neric and E**xp**ansible **S**ystem Simulator) is a C++-based simulation platform organized as an extensible software architecture for modeling and simulation. It is designed around a reusable kernel, parser infrastructure, plugin-oriented extension points, optional applications, and automated tests.
+GenESyS (**Ge**neric and E**xp**ansible **S**ystem Simulator) is a C++-based simulation platform organized as an extensible software architecture for modeling and simulation. It combines a reusable kernel, parser infrastructure, plugin-oriented extensibility, optional applications, and automated tests.
 
-This wiki should now be read in the context of the **current repository structure and build system**.
+This page is the main entry point for understanding the current simulator structure.
 
 > **Important**
 >
-> Older wiki content may still mention legacy repository layouts, older build paths, or directories such as `project` / `projects` as the main place to build the system.
+> Some older wiki pages may still reflect earlier repository layouts and older build flows.
 >
-> That is no longer the recommended interpretation of the repository.
->
-> The current build workflow is centered on the repository root, especially:
+> The current repository should now be interpreted primarily from:
 >
 > - `CMakeLists.txt`
 > - `CMakePresets.json`
+> - the current `source/` tree
 
 ---
 
-## What GenESyS Is
+## 1. What GenESyS Is
 
-GenESyS is not just a fixed simulator with a closed set of built-in blocks. It is better understood as a **simulation platform** composed of:
+GenESyS is not best understood as a fixed simulator with a closed set of built-in blocks. It is better understood as a **simulation platform** built around:
 
-- a **simulation kernel**;
-- a **parser / semantic infrastructure**;
+- a reusable **simulation kernel**;
+- **parser / semantic infrastructure**;
 - **plugin libraries** for components and data definitions;
 - optional **applications** such as terminal, GUI, and web front ends;
-- and automated **testing infrastructure**.
+- **automated tests** and preset-based build workflows.
 
-This architecture makes GenESyS useful for different purposes:
+This makes GenESyS useful for at least three kinds of work:
 
 1. **using** simulation models;
-2. **extending** the simulator with new capabilities;
-3. **studying** the simulator as a software architecture for modeling and simulation.
+2. **extending** the simulator;
+3. **studying** the simulator as a software architecture.
 
 ---
 
-## Current Build System
+## 2. Current Repository Reality
 
-The repository now uses **CMake** as its primary build system.
+The repository has evolved. The most important current facts are:
 
-### Main build entry points
+- the main build entry point is the **repository root**;
+- the build system is now **CMake-centered**;
+- standard workflows are described by **CMake presets**;
+- the codebase is organized primarily under `source/`;
+- older references to `project` / `projects` as the main build path should be treated as legacy documentation.
+
+---
+
+## 3. Current Build System
+
+The current build system is centered on:
 
 - `CMakeLists.txt`
 - `CMakePresets.json`
 
 ### Technical baseline
 
-- **Minimum CMake version:** 3.24
+- **Minimum CMake:** 3.24
 - **C++ standard:** C++23
 - **Preset generator:** `Ninja`
 
-### Main root build options
+### Main build options
 
-The root build includes options such as:
+The root build currently exposes options such as:
 
 - `GENESYS_TERMINAL_APPLICATION`
 - `GENESYS_BUILD_GUI_APPLICATION`
@@ -67,7 +76,7 @@ The root build includes options such as:
 
 ---
 
-## Quick Start
+## 4. Quick Start
 
 ### Debug build
 
@@ -122,9 +131,9 @@ ctest --preset ubsan
 
 ---
 
-## Current Repository Structure
+## 5. Current Repository Structure
 
-The current repository should be interpreted approximately as follows:
+A useful current map is:
 
 ```text
 Genesys-Simulator/
@@ -155,13 +164,13 @@ Genesys-Simulator/
 Core implementation of the reusable simulation kernel, utility layer, and statistics layer.
 
 #### `source/parser`
-Parser and expression/semantic support used by the platform.
+Parser and expression / semantic support.
 
 #### `source/plugins`
 Plugin-related source code, including components and data definitions.
 
 #### `source/applications`
-Optional applications layered on top of the platform, including terminal, GUI, and web-related code.
+Terminal, GUI, and web-related application layers.
 
 #### `source/tests`
 Unit and smoke tests.
@@ -169,30 +178,20 @@ Unit and smoke tests.
 #### `models`
 Models and examples used with the simulator.
 
-#### `documentation`
-Supporting documentation and technical material.
-
-#### `docker`
-Container-related assets.
-
 ---
 
-## GUI Status
+## 6. GUI Status
 
-The Qt GUI is still part of the repository, but its build must be understood correctly.
+The Qt GUI remains part of the repository, but its build should be understood correctly.
 
-### What is true now
+### Current status
 
 - the GUI is enabled from the **root CMake workflow**;
 - the GUI source lives under `source/applications/gui/qt/GenesysQtGUI`;
 - CMake orchestrates the GUI build;
-- but the current GUI target still delegates compilation to `qmake`.
+- the current GUI target still delegates actual compilation to `qmake`.
 
-### Practical consequence
-
-To build the GUI successfully, you need a valid Qt environment and `qmake` available in `PATH`.
-
-Example:
+### Example
 
 ```bash
 cmake -S . -B build/gui -G Ninja \
@@ -202,39 +201,39 @@ cmake -S . -B build/gui -G Ninja \
 cmake --build build/gui --target genesys_gui
 ```
 
+This requires a valid Qt environment and `qmake` available in `PATH`.
+
 ---
 
-## Testing
+## 7. Testing
 
 Testing is part of the normal development workflow.
 
 ### Unit tests
 
-Unit tests are under:
+Unit tests live under:
 
 - `source/tests/unit`
 
-There is also a dedicated guide for the kernel unit-test workflow:
+There is also a dedicated repository document for the kernel test workflow:
 
 - `source/tests/unit/KERNEL_UNIT_TESTS.md`
 
 ### Smoke tests
 
-Smoke tests are under:
+Smoke tests live under:
 
 - `source/tests/smoke`
 
-and are controlled by the corresponding build options.
-
 ---
 
-## Plugin-Oriented Scope
+## 8. Plugin-Oriented Scope
 
-One of the best high-level indicators of the platform scope is:
+One of the clearest indicators of the modeling breadth of GenESyS is:
 
 - `autoloadplugins.txt`
 
-That file reflects the broad plugin ecosystem associated with GenESyS, including families related to:
+That file reflects plugin families associated with:
 
 - discrete-event and process-oriented simulation;
 - queues, resources, and routing;
@@ -243,51 +242,73 @@ That file reflects the broad plugin ecosystem associated with GenESyS, including
 - formulas and schedules;
 - Markov-chain-related modeling;
 - cellular automata;
-- SPICE / circuit-oriented modeling elements.
+- SPICE / circuit-oriented modeling.
 
-Therefore, GenESyS should be understood as a **multi-paradigm extensible simulation platform**.
-
----
-
-## Recommended Reading Order
-
-If you are new to the repository, a productive reading order is:
-
-1. `CMakeLists.txt`
-2. `CMakePresets.json`
-3. `source/kernel/simulator`
-4. `source/parser`
-5. `source/plugins`
-6. `source/applications/terminal`
-7. `source/tests/unit`
-8. `source/applications/gui/qt/GenesysQtGUI` if you are working on the GUI
-
-This order reflects the current build graph more accurately than older wiki pages that were written for earlier repository layouts.
+Therefore, GenESyS should be read as a **multi-paradigm extensible simulation platform**.
 
 ---
 
-## Documentation Status
+## 9. Suggested Wiki Navigation
+
+The wiki should guide readers progressively from general understanding to implementation details.
+
+### Start here
+- **Home** — this page
+
+### Then continue with pages that explain:
+- the **current build process**
+- the **repository / source tree structure**
+- the **core architecture**
+- the **plugin architecture**
+- the **applications and GUI**
+- the **tests**
+
+> **Replace the items below with the exact titles of the existing pages already present in your wiki**
+>
+> - `[[EXACT EXISTING PAGE TITLE FOR BUILD / COMPILATION]]`
+> - `[[EXACT EXISTING PAGE TITLE FOR REPOSITORY STRUCTURE OR SOURCE TREE]]`
+> - `[[EXACT EXISTING PAGE TITLE FOR ARCHITECTURE]]`
+> - `[[EXACT EXISTING PAGE TITLE FOR PLUGINS]]`
+> - `[[EXACT EXISTING PAGE TITLE FOR GUI OR APPLICATIONS]]`
+> - `[[EXACT EXISTING PAGE TITLE FOR TESTS]]`
+
+---
+
+## 10. Documentation Status
 
 The implementation of GenESyS has evolved significantly. As a consequence, some older wiki pages may still contain:
 
 - outdated directory names;
 - outdated build instructions;
-- references to older project layouts;
-- assumptions about classes, modules, or build tools that no longer match the current source tree.
+- references to earlier repository layouts;
+- assumptions about classes and modules that no longer match the current source tree.
 
-This wiki should progressively be updated to reflect the current repository state.
+When in doubt, prefer the current source tree and root CMake files over older historical text.
 
 ---
 
-## Summary
+## 11. Summary
 
-At present, GenESyS should be read as:
+At present, GenESyS should be understood as:
 
 - a **C++ simulation platform**;
 - built primarily through **root-level CMake**;
-- with **Ninja-based presets** in `CMakePresets.json`;
-- optional **terminal**, **GUI**, and **web** application layers;
-- plugin-oriented extensibility;
-- and integrated automated testing.
+- using **preset-based workflows**;
+- structured around **kernel + parser + plugins + applications + tests**;
+- and intended as a **multi-paradigm extensible simulator architecture**.
 
-For code-level truth, prefer the repository source tree and root CMake files over older historical wiki text.
+---
+
+## 12. Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. the wiki page that explains the **current build / compilation workflow**;
+2. the wiki page that explains the **current repository structure and architecture**;
+3. the wiki page that explains the **plugin organization**.
+
+> **Replace the items below with the exact titles of the existing pages already present in your wiki**
+>
+> - `[[EXACT EXISTING PAGE TITLE FOR BUILD / COMPILATION]]`
+> - `[[EXACT EXISTING PAGE TITLE FOR ARCHITECTURE OR STRUCTURE]]`
+> - `[[EXACT EXISTING PAGE TITLE FOR PLUGINS]]`
