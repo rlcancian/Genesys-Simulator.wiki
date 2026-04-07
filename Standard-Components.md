@@ -1,267 +1,159 @@
 # Standard Components
 
-This page documents the most important **standard modeling components** in GenESyS, especially those used in process-oriented and discrete-event simulation workflows.
+This page explains how to think about the standard component vocabulary of GenESyS.
 
-These components are the building blocks most users will encounter first.
-
-They are also useful for developers, because they show how GenESyS turns simulation concepts into component-level software abstractions.
+The goal is not to catalog every possible plugin exhaustively, but to clarify what “standard components” means in the current platform context.
 
 ---
 
 ## Why Standard Components Matter
 
-Standard components are where many users first experience the platform.
+In a plugin-oriented simulator, not every extension plays the same role.
 
-They are also where key simulation ideas become concrete, such as:
+Some plugins correspond to the core modeling vocabulary that many users will encounter early and often. These are what it makes sense to call **standard components**.
 
-- creating entities;
+Understanding them helps readers move from architecture to practical modeling.
+
+---
+
+## 1. What “Standard” Means Here
+
+A standard component is a building block that:
+
+- appears frequently in common modeling workflows;
+- is conceptually central to ordinary simulator usage;
+- helps express typical process-flow or model-structure behavior;
+- and serves as part of the everyday modeling vocabulary of the platform.
+
+This is a conceptual classification, not necessarily a rigid implementation category.
+
+---
+
+## 2. Typical Examples of Standard Components
+
+The current plugin ecosystem clearly includes standard modeling building blocks associated with concepts such as:
+
+- create
+- delay
+- dispose
+- process
+- queue
+- resource
+- seize
+- release
+- route
+- station
+- record
+- decide
+- assign
+- batch
+- separate
+- hold
+- signal
+- storage
+- variable
+
+These names reflect the kinds of standard blocks that many users will encounter in practical modeling.
+
+---
+
+## 3. Why These Components Matter
+
+These components matter because they provide the most direct route from simulation concepts to concrete models.
+
+They help express ideas such as:
+
+- arrivals;
 - waiting;
-- using resources;
-- delaying an entity;
-- routing decisions;
-- collecting statistics;
-- ending an entity’s trajectory.
-
-In that sense, standard components sit at the boundary between:
-- the simulation kernel;
-- the modeling language offered to the user.
+- service;
+- resource competition;
+- branching decisions;
+- recording of results;
+- and movement through modeled structure.
 
 ---
 
-## Typical Core Components
+## 4. Standard Components and Model Semantics
 
-Below is a practical overview of the most relevant standard components.
+Standard components are not just visual or textual tokens.
 
----
+They matter because they influence:
 
-## Create
+- event progression;
+- entity flow;
+- model state transitions;
+- and the interpretation of a model’s operational logic.
 
-### Role
-Introduces entities into the model.
+That is why they should be understood together with core execution concepts.
 
-### Conceptual meaning
-Represents arrivals, generation of jobs/customers/messages, or any source of dynamic objects entering the system.
+Related pages:
 
-### Typical behavior
-- creates entities;
-- may assign entity type or attributes;
-- schedules future arrivals;
-- sends newly created entities into the model flow.
-
-### Why it matters
-Create is usually the beginning of a simulation trajectory.
+- [[Model]]
+- [[ModelSimulation]]
+- [[Events and Future Events]]
 
 ---
 
-## Delay
+## 5. Standard Components and Plugins
 
-### Role
-Keeps an entity in an activity for some amount of simulated time.
+In GenESyS, standard components are still part of the plugin-oriented architecture.
 
-### Conceptual meaning
-Represents service, processing, transportation, waiting with known completion logic, or any other time-consuming activity.
+That is an important strength of the platform: common modeling blocks can exist within the same extensibility framework that also supports more specialized domains.
 
-### Typical behavior
-- evaluates a delay expression;
-- schedules a future completion event;
-- forwards the entity when the delay ends.
+Related pages:
 
-### Why it matters
-Delay is one of the clearest examples of how activity completion becomes a future event.
-
----
-
-## Dispose
-
-### Role
-Removes an entity from the model.
-
-### Conceptual meaning
-Represents departure, completion, exit, destruction, or termination of the entity’s participation in the system.
-
-### Typical behavior
-- records completion-related data if needed;
-- removes the entity from active simulation flow.
-
-### Why it matters
-Dispose closes the entity lifecycle inside the model.
-
----
-
-## Seize
-
-### Role
-Captures capacity from a resource.
-
-### Conceptual meaning
-Represents allocation of limited service capacity.
-
-### Typical behavior
-- checks resource availability;
-- if capacity is available, allocates it;
-- otherwise, the entity may have to wait.
-
-### Why it matters
-Seize connects flow logic to resource constraints.
-
----
-
-## Release
-
-### Role
-Returns previously allocated resource capacity.
-
-### Conceptual meaning
-Represents the end of resource usage.
-
-### Typical behavior
-- releases resource units;
-- may trigger the continuation of waiting entities.
-
-### Why it matters
-Release is crucial for restoring service capacity and enabling queue progression.
-
----
-
-## Queue
-
-### Role
-Represents ordered waiting.
-
-### Conceptual meaning
-A passive waiting structure where entities remain until some condition changes.
-
-### Typical behavior
-- stores waiting entities;
-- supports ordering rules such as FIFO, LIFO, or attribute-based ordering;
-- tracks queue-related statistics.
-
-### Why it matters
-Queues are central in service systems, congestion, and resource competition.
-
----
-
-## Resource
-
-### Role
-Represents limited service or processing capacity.
-
-### Conceptual meaning
-A server, machine, operator, channel, processor, or any limited-capacity object used by entities.
-
-### Typical behavior
-- stores capacity and state;
-- supports seize/release logic;
-- tracks resource-related statistics.
-
-### Why it matters
-Resources are one of the classic structural concepts of discrete-event simulation.
-
----
-
-## Process
-
-### Role
-Represents a higher-level process block, often combining multiple ideas.
-
-### Conceptual meaning
-A compact process-oriented abstraction that may include resource usage and activity duration.
-
-### Why it matters
-Useful for building models faster, especially when a more compact representation is preferred.
-
----
-
-## Decide
-
-### Role
-Represents branching logic.
-
-### Conceptual meaning
-Controls routing based on conditions, probabilities, or model state.
-
-### Typical behavior
-- evaluates a condition or probabilistic rule;
-- sends the entity to one of several possible outputs.
-
-### Why it matters
-Decide introduces structural variability into the process flow.
-
----
-
-## Record
-
-### Role
-Captures values or events for analysis.
-
-### Conceptual meaning
-A way to explicitly observe and store data or counts relevant to the model.
-
-### Why it matters
-Useful when standard built-in statistics are not enough.
-
----
-
-## Assign
-
-### Role
-Assigns values to variables, attributes, or expressions.
-
-### Conceptual meaning
-Represents local or global state updates.
-
-### Why it matters
-Assign is a key bridge between structural flow and model state manipulation.
-
----
-
-## Variable
-
-### Role
-Represents global model state.
-
-### Conceptual meaning
-Unlike entity attributes, variables belong to the model rather than to one specific entity.
-
-### Why it matters
-Variables are essential for global control logic and model-wide conditions.
-
----
-
-## Schedule
-
-### Role
-Represents time-dependent configuration or values.
-
-### Conceptual meaning
-Supports variation over time, often used with arrivals, capacities, or availability rules.
-
-### Why it matters
-Schedules are useful for building more realistic time-varying models.
-
----
-
-## How to Read Standard Components
-
-Each standard component should be understood at three levels:
-
-### 1. Simulation concept
-What idea from simulation theory does it represent?
-
-### 2. Modeling role
-How does the user use it in a model?
-
-### 3. Implementation role
-How does it interact with events, entities, resources, queues, and parser support inside the platform?
-
-That third level is especially important for developers and for anyone studying the architecture of GenESyS.
-
----
-
-## What to Read Next
-
-Continue with:
-
-- [[Anatomy of a Plugin]]
 - [[Plugin System]]
+- [[Anatomy of a Plugin]]
+
+---
+
+## 6. Standard vs Specialized Components
+
+A useful distinction is:
+
+### Standard components
+Frequent, generally useful building blocks for widely used modeling flows.
+
+### Specialized components
+Components associated with narrower domains such as circuit modeling, modal logic, dynamic equations, or other more specialized semantic areas.
+
+This distinction helps newcomers focus on the most useful vocabulary first.
+
+---
+
+## 7. How to Study Standard Components
+
+A good learning path is:
+
+1. understand the core simulation concepts;
+2. understand the architecture;
+3. then read standard components as the practical modeling vocabulary of the system.
+
+For actual usage, combine this page with example models.
+
+Related pages:
+
+- [[Simulation Concepts in GenESyS]]
 - [[Models and Examples]]
+
+---
+
+## Relationship with Other Pages
+
+This page should be read together with:
+
+- [[Plugin System]]
+- [[Autoloaded Plugins]]
+- [[Simulation Concepts in GenESyS]]
+- [[Models and Examples]]
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[Models and Examples]]
+2. [[Simulation Concepts in GenESyS]]
+3. [[Plugin System]]
+4. [[Modeling Domains]]
