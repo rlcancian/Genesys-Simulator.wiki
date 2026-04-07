@@ -1,137 +1,152 @@
 # GUI and Interaction
 
-GenESyS should not be confused with its graphical interface.
+This page explains the role and current status of the GUI and user interaction layers in GenESyS.
 
-Like many simulation platforms, it may include graphical interaction layers, but the **GUI is only one layer** over a broader simulation architecture.
-
-This distinction is important for understanding the project correctly.
+GenESyS should not be confused with its GUI. The platform is broader than any single interface.
 
 ---
 
-## Why This Page Matters
+## 1. The Architectural Role of the GUI
 
-In many tools, people think the simulator *is* the GUI.
+The GUI is one possible interaction layer over the simulator platform.
 
-That is not a good mental model for GenESyS.
+Architecturally, that matters because GenESyS separates:
 
-GenESyS is better understood as:
-- a simulation kernel;
-- a model representation;
-- an event-driven execution engine;
-- a plugin architecture;
-- parser and model-data support;
-- and one or more interaction layers.
+- core simulation infrastructure;
+- parser and semantic support;
+- plugin-based modeling behavior;
+- and user-facing interaction layers.
 
-The GUI belongs to that last category.
+This separation is one of the reasons the repository is better understood as a platform rather than just as a single application.
 
----
-
-## GUI vs Kernel
-
-### The kernel
-The kernel is responsible for:
-- representing the model;
-- managing the future events list;
-- running simulations;
-- dispatching component behavior;
-- supporting parser and plugin infrastructure.
-
-### The GUI
-The GUI is responsible for:
-- presenting information to the user;
-- allowing model interaction;
-- visualizing components and execution;
-- responding to simulator notifications.
-
-The GUI should *use* the kernel, not define it.
+For the broader architectural view, see [[Core Architecture]].
 
 ---
 
-## Why This Separation Is Good
+## 2. Current GUI Location
 
-Separating GUI and kernel has several advantages:
+The current Qt GUI source is located under:
 
-### 1. Architectural clarity
-The simulation engine remains understandable as a software system, not just as a visual tool.
+- `source/applications/gui/qt/GenesysQtGUI`
 
-### 2. Easier maintenance
-UI changes do not necessarily require kernel redesign.
-
-### 3. Better extensibility
-New interfaces or tools can be added without redefining the simulation core.
-
-### 4. Educational value
-Students can learn the distinction between:
-- model semantics;
-- execution mechanics;
-- presentation and tooling.
+This is the GUI area of the current source tree and should be treated as such in all modern documentation.
 
 ---
 
-## Interaction Modes
+## 3. Current GUI Build Status
 
-A platform like GenESyS may support different modes of interaction, such as:
+The current repository is built primarily from the root-level CMake workflow.
 
-- graphical interaction;
-- project-based development workflows;
-- direct code-level extension;
-- model loading and execution workflows;
-- tool-assisted tracing and inspection.
+However, the GUI build has an important nuance:
 
-The presence of `projects/`, `docker/`, and event-observation infrastructure suggests that the platform was not designed around only a single rigid usage mode.
+- the GUI is enabled from the **root CMake build**;
+- but the GUI compilation path is still delegated to `qmake`.
 
----
+That means the GUI is integrated into the modern build flow, but it is not yet a completely pure native CMake Qt build.
 
-## Relationship with `OnEventManager`
-
-The GUI is one of the natural consumers of the simulator’s notification infrastructure.
-
-For example, a graphical layer may want to react when:
-- a simulation starts or ends;
-- an entity is created;
-- an entity moves;
-- a breakpoint is reached;
-- a process event is executed.
-
-This is why pages such as [[OnEventManager]] and [[Tracing and Breakpoints]] are important even for people interested mainly in interaction.
+For the exact build commands, see [[Build and Run]].
 
 ---
 
-## Relationship with Models
+## 4. Practical GUI Build
 
-From the user’s perspective, the GUI may be the place where:
-- components are placed;
-- model data is configured;
-- execution is started;
-- results are observed.
+A typical GUI build path is:
 
-But the model itself belongs to the kernel-side architecture.  
-The GUI only presents and manipulates it.
+```bash
+cmake -S . -B build/gui -G Ninja \
+  -DGENESYS_BUILD_GUI_APPLICATION=ON \
+  -DGENESYS_BUILD_TESTS=OFF
 
-This distinction matters a lot for developers and maintainers.
+cmake --build build/gui --target genesys_gui
+```
+
+This requires a valid Qt environment and `qmake` available in `PATH`.
+
+If `qmake` is missing, GUI configuration will fail.
 
 ---
 
-## Why Developers Should Care
+## 5. Why the GUI Matters
 
-If you work on the GUI, you should still understand:
+The GUI is important because it provides a way to:
 
-- [[Core Architecture]]
+- inspect models;
+- interact with simulator structures;
+- visualize or manipulate model-related objects;
+- support property editing and other model-facing workflows;
+- help make the platform accessible to end users and developers.
+
+But the GUI is not the source of simulation truth. The source of truth remains the core platform and current repository code.
+
+---
+
+## 6. GUI and Model Interaction
+
+In a platform like GenESyS, the GUI is meaningful only because it is connected to deeper simulator abstractions such as:
+
+- model structures;
+- simulation state;
+- observability mechanisms;
+- tracing and breakpoint workflows;
+- plugin-derived capabilities.
+
+So a GUI change should often be read as more than a purely visual change.
+
+Related pages:
+
 - [[Model]]
 - [[ModelSimulation]]
 - [[OnEventManager]]
-
-because GUI behavior often depends on kernel events and model structure.
-
-A GUI that ignores the kernel architecture tends to become fragile.
+- [[Tracing and Breakpoints]]
 
 ---
 
-## What to Read Next
+## 7. GUI and Current Documentation
 
-Continue with:
+The most common documentation mistake regarding the GUI is to present it as if:
 
-- [[OnEventManager]]
-- [[Tracing and Breakpoints]]
-- [[Repository Projects]]
-- [[Developer Guide]]
+- it were the whole platform;
+- it were the only build route;
+- or it were still built solely through older historical project layouts.
+
+That is no longer the best current understanding.
+
+The GUI is important, but it is only one application layer in a broader architecture.
+
+---
+
+## 8. GUI and User Types
+
+The GUI is useful in different ways for different readers.
+
+### For users
+It provides a more interactive way to work with the simulator.
+
+### For students
+It helps connect abstract modeling concepts to visible structures.
+
+### For developers
+It exposes integration points between runtime behavior, model structures, and observability flows.
+
+---
+
+## 9. Relationship with Other Pages
+
+This page should be read together with:
+
+- [[Build and Run]] — for the operational build path;
+- [[Core Architecture]] — for architectural placement;
+- [[Model]] — for model-centered understanding;
+- [[Tracing and Breakpoints]] — for execution observability;
+- [[Developer Guide]] — for contribution-oriented workflow.
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[Build and Run]]
+2. [[Model]]
+3. [[Tracing and Breakpoints]]
+4. [[Developer Guide]]
