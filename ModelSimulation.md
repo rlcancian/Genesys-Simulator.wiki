@@ -1,215 +1,173 @@
 # ModelSimulation
 
-`ModelSimulation` is the class responsible for **executing the simulation of a model** in GenESyS.
+`ModelSimulation` is one of the most important execution-oriented concepts in GenESyS.
 
-It is the core of the event-driven execution engine.  
-If `Model` represents the system being simulated, `ModelSimulation` represents the act of simulating it.
+It is the part of the platform most directly associated with simulation control, simulated time progression, replications, stepping, and runtime lifecycle management.
 
 ---
 
-## Why `ModelSimulation` Matters
+## Why ModelSimulation Matters
 
-A simulation platform needs a specific object responsible for:
+A simulation model can describe structure, but something must still control execution.
 
-- starting the simulation;
-- running replications;
-- advancing simulated time;
-- processing events;
-- pausing, stepping, and stopping execution;
-- checking termination conditions.
+That is why `ModelSimulation` matters.
 
-In GenESyS, these responsibilities are concentrated in `ModelSimulation`.
-
-This makes it one of the most important classes in the kernel.
+It is the place where the platform turns model structure into actual simulation progress.
 
 ---
 
 ## Main Responsibilities
 
 ### 1. Control the simulation lifecycle
-`ModelSimulation` manages actions such as:
-- start;
-- pause;
-- step;
-- stop.
+
+`ModelSimulation` is responsible for the operational lifecycle of a simulation run, including start, step-oriented progression, pause/resume-style control, and completion behavior.
 
 ### 2. Manage replications
-A simulation may consist of one or more replications.  
-`ModelSimulation` controls:
-- current replication number;
-- total number of replications;
-- initialization between replications.
+
+Simulation platforms often need more than one run. Replication management is therefore one of the natural responsibilities of `ModelSimulation`.
 
 ### 3. Maintain simulated time
-The class stores the current **simulated time**, which is the time in the model, not the wall-clock execution time.
+
+Execution in a simulator is not the same thing as wall-clock time. `ModelSimulation` is one of the main places where simulated time becomes explicit and meaningful.
 
 ### 4. Execute the event-driven loop
-It repeatedly:
-- gets the next event from the future events list;
-- advances simulated time;
-- dispatches the event for processing;
-- checks if the replication should end.
+
+In an event-driven execution model, there must be logic that repeatedly selects, advances, and processes the next meaningful simulation step. `ModelSimulation` is central to that process.
 
 ### 5. Handle reporting and breakpoints
-It supports:
-- reporting;
-- warm-up handling;
-- breakpoints by time, entity, and component;
-- event-oriented step-by-step execution.
+
+A practical simulator needs observability and controlled execution, not just raw progression. That is why `ModelSimulation` is naturally related to reporting, inspection, and breakpoint-style behavior.
 
 ---
 
 ## The Simulation Lifecycle
 
-A simplified view of the lifecycle is:
+A useful way to think about `ModelSimulation` is as the logic that governs the sequence:
 
-1. **Check the model**
-2. **Initialize the simulation**
-3. **Initialize a replication**
-4. **Run the main simulation loop**
-5. **End the replication**
-6. **Repeat if more replications are required**
-7. **End the simulation**
+1. prepare the simulation;
+2. initialize a replication;
+3. execute progression steps;
+4. determine termination conditions;
+5. finalize the replication;
+6. finalize the overall simulation.
 
-This structure is important because it separates:
-- global simulation initialization;
-- replication-specific initialization;
-- event-by-event execution.
+This lifecycle viewpoint is usually more important than memorizing method names.
 
 ---
 
 ## Simulated Time
 
-One of the key data members of `ModelSimulation` is the current simulated time.
+Simulated time is fundamental because it gives order and meaning to modeled changes.
 
-This value represents:
-- the current time in the simulated model;
-- the instant associated with the current event;
-- the time basis used to interpret model evolution.
+`ModelSimulation` is central to the maintenance of that time axis.
 
-It is critical to understand that this is **not** the real execution time of the software.
+Without this responsibility, event-driven execution would be much harder to reason about cleanly.
 
-In discrete-event simulation, simulated time usually advances by **jumping** to the time of the next scheduled event, rather than by small fixed increments.
+Related page:
+
+- [[Events and Future Events]]
 
 ---
 
 ## The Main Simulation Loop
 
-The core idea of `ModelSimulation` is the event-driven loop.
+At a conceptual level, the main simulation loop is where `ModelSimulation` repeatedly advances the state of the modeled system.
 
-Conceptually, each iteration does the following:
-
-1. obtain the next event from the future events list;
-2. remove it from the list;
-3. update the current event;
-4. advance simulated time to the event time;
-5. dispatch the event to the appropriate model component;
-6. check whether the replication should continue.
-
-This is one of the clearest places where GenESyS materializes the logic of discrete-event simulation.
+In an event-driven setting, that usually means selecting the next relevant event, advancing simulated time appropriately, and applying the effects of execution.
 
 ---
 
 ## Step-by-Step Execution
 
-GenESyS supports more than “run until the end.”
+Step-oriented execution is especially important for:
 
-Because `ModelSimulation` exposes stepping and control features, it can also support:
+- learning;
 - debugging;
-- educational inspection of event progression;
-- pause-on-event behavior;
-- event-level observation and tracing.
+- verification;
+- and GUI-based inspection.
 
-This is especially useful in a platform intended for both teaching and development.
+A well-designed simulator benefits greatly from exposing execution in a controlled, inspectable way.
+
+Related pages:
+
+- [[Tracing and Breakpoints]]
+- [[GUI and Interaction]]
 
 ---
 
 ## Replications
 
-A replication is a single run of the model.
+Replications matter because many simulation studies require repeated runs rather than a single trajectory.
 
-`ModelSimulation` manages:
-- how many replications must be executed;
-- which replication is currently running;
-- what must be reinitialized between replications;
-- when a replication ends.
-
-This is critical in stochastic simulation, where a single run is not enough to characterize model behavior.
+That makes replication management a core execution concern, not an optional afterthought.
 
 ---
 
 ## Warm-Up and Termination Conditions
 
-The class also supports concepts that matter in serious simulation studies.
-
 ### Warm-up
-The system may allow an initial transient period to be excluded from statistics collection or interpretation.
+
+Warm-up matters because some systems should not have their early transient behavior interpreted as representative steady-state output.
 
 ### Termination conditions
-A replication may end because of:
-- a maximum replication length;
-- an explicit termination condition;
-- an empty future events list;
-- other model-specific stopping logic.
+
+A simulation must also know when to stop, whether through time-based criteria, event exhaustion, user-defined conditions, or other termination logic.
+
+These ideas belong naturally in the `ModelSimulation` responsibility set.
 
 ---
 
 ## Breakpoints and Observability
 
-`ModelSimulation` also exposes breakpoint-related support.
+A simulator is much easier to understand and maintain when execution can be observed and interrupted meaningfully.
 
-Breakpoints may be defined on:
-- simulated time;
-- entities;
-- components.
+That is why `ModelSimulation` should be read not only as an execution engine, but also as part of the observability story of the platform.
 
-This makes the platform more useful for:
-- tracing;
-- debugging;
-- interactive study of simulation behavior.
+Related pages:
+
+- [[OnEventManager]]
+- [[Tracing and Breakpoints]]
 
 ---
 
 ## Relationship with Other Core Classes
 
-### `ModelSimulation` and `Model`
-`ModelSimulation` is attached to a specific model and depends on it for:
-- the future events list;
-- model data;
-- components;
-- event managers;
-- parser-related support.
+### ModelSimulation and Model
 
-### `ModelSimulation` and `Event`
-It processes events one by one.
+The model provides the structured simulation world; `ModelSimulation` provides the execution of that world.
 
-### `ModelSimulation` and `OnEventManager`
-It generates or triggers notifications about simulation lifecycle and runtime occurrences.
+### ModelSimulation and Event
 
-### `ModelSimulation` and `ModelComponent`
-After selecting the next event, it dispatches the event to the relevant component.
+Event progression is one of the main ways simulated time acquires operational meaning.
+
+### ModelSimulation and OnEventManager
+
+Execution becomes much more inspectable when important transitions can be announced or observed.
+
+### ModelSimulation and ModelComponent
+
+Component behavior becomes dynamically meaningful through the execution lifecycle.
 
 ---
 
 ## Why This Design Is Good
 
-This explicit simulation-execution class gives GenESyS several advantages:
+The separation between model structure and execution control is one of the strengths of the GenESyS architecture.
 
-- clearer architecture;
-- easier debugging and observation;
-- cleaner separation between “model” and “simulation execution”;
-- better support for replications and reporting;
-- easier teaching of event-driven simulation principles.
+It gives the platform:
 
-Instead of hiding execution logic inside scattered parts of the codebase, GenESyS gives it a visible home.
+- clearer reasoning boundaries;
+- better extensibility;
+- stronger observability;
+- and a more teachable architecture.
 
 ---
 
 ## What to Read Next
 
-Continue with:
+After this page, the most natural next reading is:
 
-- [[Events and Future Events]]
-- [[OnEventManager]]
-- [[Simulation Concepts in GenESyS]]
-- [[Tracing and Breakpoints]]
+1. [[Events and Future Events]]
+2. [[OnEventManager]]
+3. [[Tracing and Breakpoints]]
+4. [[Model]]
