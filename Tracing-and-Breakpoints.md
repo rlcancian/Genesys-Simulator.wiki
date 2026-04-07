@@ -1,155 +1,132 @@
 # Tracing and Breakpoints
 
-GenESyS includes infrastructure for observing simulation execution beyond just final numerical results.
+This page explains the role of tracing, breakpoints, and runtime observability in GenESyS.
 
-This is important because simulation platforms are often used for:
-- debugging;
+A simulator is much easier to understand, debug, teach, and maintain when execution is observable.
+
+---
+
+## Why This Page Matters
+
+Simulation software can be difficult to reason about if execution is treated as an opaque process.
+
+Tracing and breakpoint support make the platform more useful because they help readers and developers inspect:
+
+- lifecycle transitions;
+- execution progression;
+- event-related behavior;
+- model-state changes;
+- and significant runtime milestones.
+
+---
+
+## 1. Tracing
+
+Tracing is the structured recording or exposure of relevant simulator behavior.
+
+Tracing helps answer questions such as:
+
+- What happened?
+- In what order did it happen?
+- At what simulated time did it happen?
+- Which model structure or execution path was involved?
+
+This is valuable for both debugging and interpretation.
+
+---
+
+## 2. Breakpoints
+
+Breakpoints are useful because sometimes execution should not only be observed after the fact. It should also be paused or inspected while it is happening.
+
+This is especially useful for:
+
 - teaching;
-- architecture exploration;
-- behavior inspection;
-- validating that the model is behaving as intended.
-
-Tracing and breakpoints help make the runtime behavior of the model visible.
-
----
-
-## Why Tracing Matters
-
-A simulation can be numerically “finished” and still be wrong.
-
-For example:
-- an entity may go to the wrong component;
-- an event may be scheduled at the wrong time;
-- a queue may grow unexpectedly;
-- a resource may never be released;
-- a parser expression may evaluate to an unintended value.
-
-Tracing allows you to inspect what actually happened during execution.
-
----
-
-## What Breakpoints Are Useful For
-
-Breakpoints are useful when you do not want the simulation to run blindly until the end.
-
-Instead, you want to stop or inspect execution when:
-- simulated time reaches a certain point;
-- a given entity becomes involved;
-- a specific component is activated;
-- an unexpected runtime condition occurs.
-
-This is especially useful in:
 - debugging;
-- teaching;
-- step-by-step exploration of the simulation engine.
+- runtime inspection;
+- and GUI-assisted execution analysis.
 
 ---
 
-## Types of Breakpoints in GenESyS
+## 3. Tracing and ModelSimulation
 
-GenESyS conceptually supports breakpoint-like control based on:
+Tracing and breakpoints are strongly connected to `ModelSimulation` because the execution lifecycle is where many important transitions occur.
 
-- **time**
-- **entity**
-- **component**
+Related page:
 
-This is a strong sign that the platform values inspectability and execution control.
+- [[ModelSimulation]]
 
 ---
 
-## Tracing vs Final Statistics
+## 4. Tracing and Events
 
-It is important not to confuse tracing with statistics.
+Event-driven progression becomes much easier to inspect when event ordering and simulated-time advancement can be traced or paused around meaningful transitions.
 
-### Tracing
-Tells you **what happened** during execution.
+Related page:
 
-### Statistics
-Tell you **how much happened**, often in aggregate form.
-
-Both are useful, but they serve different purposes.
-
-You often need tracing first in order to trust the final statistics.
+- [[Events and Future Events]]
 
 ---
 
-## Relationship with Simulation Events
+## 5. Tracing and OnEventManager
 
-Tracing and breakpoints are closely related to the platform’s event-notification infrastructure.
+A notification-oriented layer such as `OnEventManager` is naturally related to structured observability.
 
-A good conceptual picture is:
+That relationship is one of the reasons observability is not merely an afterthought in the platform.
 
-- the simulation engine processes model events;
-- the platform emits notifications about relevant runtime occurrences;
-- tracing and debugging tools listen to those notifications;
-- breakpoints may interrupt or pause execution when certain conditions are met.
-
-This makes tracing a layer *around* execution, not a replacement for it.
-
----
-
-## Typical Uses
-
-### Educational use
-Pause execution and inspect:
-- current simulated time;
-- current event;
-- current entity;
-- queue contents;
-- resource states.
-
-### Debugging use
-Inspect whether:
-- the right component was dispatched;
-- the right event was scheduled;
-- the entity moved correctly;
-- the parser returned the expected value.
-
-### Tooling use
-Use runtime notifications to update:
-- a GUI;
-- logs;
-- timeline views;
-- entity-inspection panels.
-
----
-
-## Good Tracing Questions
-
-When debugging a model, useful questions include:
-
-- What is the current event?
-- Why is this event next in the future events list?
-- What component is processing it?
-- What entity is involved?
-- Did this operation schedule new events?
-- Did simulated time advance correctly?
-- Did a resource change state as expected?
-- Did the entity leave the queue at the correct moment?
-
-A good trace should help answer these questions.
-
----
-
-## Why This Feature Is Architecturally Important
-
-Tracing and breakpoint support are not just convenience features.
-
-They matter because they:
-- support understanding of the engine;
-- help validate plugin behavior;
-- reduce debugging friction;
-- make the platform better for research and teaching.
-
-Platforms intended for experimentation benefit enormously from strong observability.
-
----
-
-## What to Read Next
-
-Continue with:
+Related page:
 
 - [[OnEventManager]]
+
+---
+
+## 6. Tracing and GUI
+
+A GUI can benefit significantly from structured observability because it may need to display, synchronize with, or react to runtime progression.
+
+That is one of the reasons tracing and interaction should often be read together.
+
+Related page:
+
+- [[GUI and Interaction]]
+
+---
+
+## 7. Why Observability Is Architecturally Important
+
+Observability is not only a convenience feature.
+
+It is architecturally important because it supports:
+
+- maintainability;
+- correctness investigation;
+- student understanding;
+- runtime diagnostics;
+- and safer evolution of the platform.
+
+---
+
+## 8. How to Use This Page
+
+This page is best read as part of the execution and debugging story of GenESyS.
+
+If you are trying to understand runtime progression deeply, read this page together with:
+
 - [[ModelSimulation]]
-- [[Developer Guide]]
-- [[FAQ]]
+- [[Events and Future Events]]
+- [[OnEventManager]]
+
+If you are trying to understand user-facing runtime inspection, also read:
+
+- [[GUI and Interaction]]
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[ModelSimulation]]
+2. [[OnEventManager]]
+3. [[Events and Future Events]]
+4. [[GUI and Interaction]]
