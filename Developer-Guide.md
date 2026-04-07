@@ -29,7 +29,7 @@ A good development workflow in GenESyS should preserve:
 
 ---
 
-## 1. Start from the Root Build
+## 1. Start from the Current Build Reality
 
 When developing in the current repository, start from the root build files:
 
@@ -38,13 +38,13 @@ When developing in the current repository, start from the root build files:
 
 Do not treat older subdirectory-based workflows as authoritative if they conflict with the root-level CMake workflow.
 
-For the concrete commands, see [[Build and Run]].
+For the exact commands, see [[Build and Run]].
 
 ---
 
-## 2. Understand the Subsystems Before Editing
+## 2. Understand the Subsystem You Are Touching
 
-Before changing code, identify which subsystem you are actually touching:
+Before changing code, identify which subsystem you are actually modifying:
 
 - `source/kernel`
 - `source/parser`
@@ -53,9 +53,9 @@ Before changing code, identify which subsystem you are actually touching:
 - `source/tests`
 - `models`
 
-This matters because a change in one subsystem may have architectural or behavioral consequences in another.
+This matters because a change in one subsystem may affect semantics, observability, extensibility, or test behavior elsewhere.
 
-For structural context, see [[Repository Overview]] and [[Core Architecture]].
+For structural context, read [[Repository Overview]] and [[Core Architecture]].
 
 ---
 
@@ -72,7 +72,7 @@ They may affect:
 - GUI synchronization;
 - observability and debugging flows.
 
-When modifying kernel code, read at least the following pages first:
+Before modifying kernel code, read:
 
 - [[Core Architecture]]
 - [[Model]]
@@ -87,7 +87,7 @@ When modifying kernel code, read at least the following pages first:
 
 Plugin development must respect the boundary between:
 
-- simulator core semantics;
+- kernel semantics;
 - extensibility contracts;
 - component behavior;
 - model-data behavior;
@@ -107,11 +107,11 @@ If you are implementing or modifying plugins, read:
 
 GUI changes should not be treated as purely cosmetic.
 
-In GenESyS, the GUI is often coupled to:
+In GenESyS, the GUI may be related to:
 
 - model introspection;
 - property editing;
-- event and state visualization;
+- state visualization;
 - trace and breakpoint workflows;
 - synchronization with runtime state.
 
@@ -124,9 +124,9 @@ If you work on the GUI, read:
 
 ---
 
-## 6. Use Focused Build Workflows
+## 6. Use the Smallest Sensible Build Workflow
 
-Do not default blindly to rebuilding everything in the most expensive possible way.
+Do not default to the most expensive rebuild for every change.
 
 Use the preset that best matches your task:
 
@@ -137,13 +137,11 @@ Use the preset that best matches your task:
 - `tests-smoke` for broader execution checks;
 - `asan` / `ubsan` for correctness investigation.
 
-This reduces turnaround time and improves iteration quality.
-
-See [[Build and Run]] for the commands.
+This improves feedback quality and reduces iteration cost.
 
 ---
 
-## 7. Test Before and After Architectural Changes
+## 7. Test Before and After Significant Changes
 
 When you modify:
 
@@ -166,26 +164,24 @@ Related pages:
 
 ---
 
-## 8. Prefer Architectural Explanations over Local Fixes
+## 8. Prefer Architectural Reasoning over Local Patching
 
-A common maintenance failure in long-lived systems is to apply a local fix without understanding the system contract it touches.
-
-In GenESyS, before changing code, ask:
+Before changing code, ask:
 
 - Is this a kernel concern or a plugin concern?
 - Does this affect model semantics?
 - Does this affect simulated time or event order?
 - Does this affect observability?
 - Does this affect GUI-state consistency?
-- Does this affect existing examples or modeling domains?
+- Does this affect existing examples or domains?
 
-This mindset helps prevent regressions disguised as “small fixes”.
+These questions reduce the chance of introducing regressions disguised as “small fixes”.
 
 ---
 
-## 9. Document Changes in the Same Architectural Vocabulary
+## 9. Keep Documentation in the Same Vocabulary as the Architecture
 
-When documenting or reviewing modifications, describe them in terms of:
+When documenting or reviewing changes, describe them in terms of:
 
 - execution lifecycle;
 - event flow;
@@ -196,7 +192,7 @@ When documenting or reviewing modifications, describe them in terms of:
 - observability;
 - build/test impact.
 
-This is better than describing changes only as file edits or class-local adjustments.
+This is more useful than describing changes only as local file edits.
 
 ---
 
@@ -204,13 +200,13 @@ This is better than describing changes only as file edits or class-local adjustm
 
 Because GenESyS has evolved, some historical wiki pages may still preserve older assumptions.
 
-As a maintainer or contributor, you should avoid repeating stale guidance such as:
+As a maintainer or contributor, avoid repeating stale guidance such as:
 
 - “start from the old project folder”;
 - “the GUI build is the main build path”;
 - “the repository is best understood by older IDE project layouts”.
 
-Prefer to align wiki pages with the current source tree and root build files.
+Prefer the current source tree and root build files.
 
 ---
 
@@ -233,21 +229,42 @@ A productive reading order for contributors is:
 
 ## 12. Recommended Workflow for a New Contributor
 
-A good default onboarding flow is:
+A good contributor onboarding flow is:
 
 1. understand what GenESyS is conceptually;
 2. understand how to build the current repository;
 3. understand the repository structure;
-4. understand the core architecture;
-5. only then edit kernel, plugins, or GUI.
+4. understand the architecture;
+5. identify the subsystem you will touch;
+6. use the smallest sensible build-and-test workflow;
+7. verify the result through focused and broader checks as appropriate.
 
 Corresponding pages:
 
 - [[What is GenESyS?]]
-- [[Getting Started]]
 - [[Build and Run]]
 - [[Repository Overview]]
 - [[Core Architecture]]
+
+---
+
+## 13. Final Practical Rule
+
+For most substantial contributions, you should end up touching or revisiting at least four kinds of pages mentally:
+
+- build pages;
+- architecture pages;
+- execution-semantics pages;
+- and extensibility pages.
+
+In practice, the most important cross-check set is:
+
+- [[Build and Run]]
+- [[Core Architecture]]
+- [[ModelSimulation]]
+- [[Plugin System]]
+
+If a change fits badly within that set, you probably need to rethink its architectural placement.
 
 ---
 
@@ -255,7 +272,7 @@ Corresponding pages:
 
 After this page, the most natural next reading is:
 
-1. [[Core Architecture]]
-2. [[Build and Run]]
-3. [[Plugin System]]
-4. [[GUI and Interaction]]
+1. [[Build and Run]]
+2. [[Core Architecture]]
+3. [[ModelSimulation]]
+4. [[Plugin System]]
