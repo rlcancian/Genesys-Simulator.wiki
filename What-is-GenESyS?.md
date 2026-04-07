@@ -1,162 +1,152 @@
 # What is GenESyS?
 
-**GenESyS** is a **Generic and Expansible System Simulator**. It is a platform for **modeling, simulation, experimentation, and extension**, designed to support simulation not only as an end-user activity, but also as a **software architecture and research object**.
+GenESyS (**Ge**neric and E**xp**ansible **S**ystem Simulator) is a C++-based simulation platform designed as an extensible software architecture for modeling and simulation.
 
-In practical terms, GenESyS combines:
+It should not be understood merely as a fixed end-user simulator with a closed catalog of blocks. Instead, it is better understood as a platform organized around:
 
-- a **simulation kernel**;
-- a **model abstraction**;
-- an **event-driven execution engine**;
-- **model data structures**;
-- a **parser for expressions**;
-- a **plugin system**;
-- and project artifacts for build, examples, and documentation.
+- a reusable **simulation kernel**;
+- a **parser and expression** layer;
+- a **plugin-oriented extensibility model**;
+- optional **application layers** such as terminal, GUI, and web front ends;
+- and **automated tests**.
 
 ---
 
 ## Why GenESyS Exists
 
-Many simulators are built mainly as fixed end-user tools. They may be effective for modeling specific kinds of systems, but they are often harder to extend, harder to inspect internally, and less suitable for experimentation with new paradigms or architectural ideas.
+The design of GenESyS is valuable because many simulation environments become difficult to extend, difficult to study, or tightly coupled to a single interface.
 
-GenESyS takes a broader approach.
+GenESyS takes a different path.
 
-It was built to allow people to:
+It separates:
 
-- create and run simulation models;
-- understand how simulation concepts are implemented in software;
-- add new components and modeling capabilities;
-- experiment with architectural alternatives;
-- use the platform in education, research, and development.
+- simulation execution concerns;
+- model representation concerns;
+- extensibility concerns;
+- interaction concerns;
+- and verification concerns.
 
-This makes GenESyS useful not only as a simulator, but also as a **simulation laboratory**.
+This makes it useful not only for users, but also for developers, students, and researchers.
 
 ---
 
 ## What Makes GenESyS Different
 
-### 1. It is a platform, not only a simulator
-GenESyS should be understood as a **simulation platform**.  
-It includes a kernel, model management, event management, parsing, plugins, tracing, and project/build infrastructure.
+### 1. It is platform-oriented
 
-### 2. It is extensible by design
-The project uses a plugin-oriented architecture. A large set of plugins is already listed in `autoloadplugins.txt`, including components for:
+GenESyS is not just a simulator application. It is a platform that can host different modeling styles and different application layers.
 
-- discrete-event simulation;
-- queues and resources;
-- logic/FSM/EFSM;
-- differential equations;
-- cellular automata;
-- Markov chains;
-- circuit/SPICE-related modeling;
-- utility and data-oriented functionality.
+### 2. It is plugin-oriented
+
+Plugins are not incidental in GenESyS. They are one of the main architectural mechanisms by which modeling behavior and domain-specific capabilities are added.
 
 ### 3. It supports multiple modeling domains
-Even though discrete-event simulation is central, the repository suggests a broader scope that includes other modeling domains and hybrid possibilities.
 
-### 4. It is useful for both use and study
-GenESyS can be used to run models, but it can also be studied as a real implementation of concepts such as:
+GenESyS is intended to support a broad set of modeling families, including discrete-event simulation, state-machine-oriented modeling, cellular automata, differential equations, stochastic structures, circuit-oriented modeling, and hybrid combinations.
 
-- model;
-- replication;
-- event;
-- future events list;
-- entity;
-- attribute;
-- queue;
-- resource;
-- parser;
-- simulation observers;
-- plugins.
+### 4. It is educational and architectural
+
+The repository is useful not only for running models, but also for understanding how a simulation platform can be engineered.
 
 ---
 
-## The Core Architectural View
+## How to Think About GenESyS
 
-At a high level, GenESyS can be understood through a few central ideas.
+A productive way to think about GenESyS is as the combination of:
 
-### The simulator and the model are distinct
-The platform is not reduced to “a running model.”  
-There is a distinction between the broader simulator environment and the specific model being simulated.
+- **core execution infrastructure**
+- **model semantics**
+- **extensible components**
+- **user-facing interaction layers**
+- **verification and observability**
 
-### The model is a central object
-The model is one of the most important abstractions in the system. It brings together:
-
-- model components;
-- model data;
-- future events;
-- parsing;
-- persistence;
-- tracing;
-- controls and responses;
-- simulation execution support.
-
-### Simulation execution is explicit
-Simulation is not hidden in a monolithic loop.  
-There is an explicit simulation-execution abstraction responsible for running replications and advancing simulated time.
-
-### Events exist in more than one sense
-GenESyS uses events both in the classical **simulation sense** and in the broader **software-observability sense**:
-- events in the future events list;
-- events used to notify listeners about simulation lifecycle and internal occurrences.
-
-### Plugins are first-class architectural elements
-The platform is meant to grow through plugins, not only through direct modification of the kernel.
+This viewpoint makes the repository much easier to understand than a purely file-by-file reading strategy.
 
 ---
 
-## Typical Uses of GenESyS
+## Who This Platform Is For
 
-GenESyS can be useful in at least four different contexts.
+GenESyS is relevant to at least four audiences:
 
-### 1. Teaching simulation
-It can be used to teach:
-- discrete-event simulation;
-- queues and resources;
-- event scheduling;
-- process-oriented modeling;
-- simulation statistics;
-- how simulation engines work internally.
+### Users
+People who want to run or inspect models.
 
-### 2. Research in simulation and modeling
-It is suitable for:
-- experimentation with new modeling abstractions;
-- exploration of plugin-based simulation architectures;
-- integration of different modeling domains.
+### Developers
+People who want to modify the simulator, improve the platform, or add capabilities.
 
-### 3. Simulation software development
-It can be used as a foundation for:
-- new plugins;
-- new components;
-- new parser extensions;
-- new interface layers;
-- new model-analysis tools.
+### Students
+People who want to understand simulation software architecture and modeling concepts.
 
-### 4. Domain-specific experimentation
-Because it is extensible, it can be adapted to support domain-specific efforts in areas such as:
-- discrete systems;
-- logic-based systems;
-- dynamic systems;
-- cellular or grid-based models;
-- bio-inspired or hybrid modeling.
+### Researchers
+People who want a platform suitable for experimentation, multi-domain modeling, and architectural study.
 
 ---
 
-## What You Should Read Next
+## GenESyS as a Multi-Paradigm Simulator
 
-If you want to **start using** the project:
+One of the defining strengths of GenESyS is that it is not tied to a single modeling style.
+
+It is better understood as a **multi-paradigm simulation platform**, capable of supporting different modeling families through a shared kernel plus plugin-based extensibility.
+
+To explore this perspective further, read [[Modeling Domains]] and [[Simulation Concepts in GenESyS]].
+
+---
+
+## GenESyS as a Software Project
+
+From a software-engineering perspective, the current repository should be read as a modular project with clear subsystem boundaries:
+
+- kernel
+- parser
+- plugins
+- applications
+- tests
+- examples
+
+For the current structural view, see [[Repository Overview]].
+
+For the current build workflow, see [[Build and Run]].
+
+---
+
+## What This Page Does Not Try to Do
+
+This page is conceptual. It does not try to provide:
+
+- the full build matrix;
+- detailed class-by-class documentation;
+- GUI operational details;
+- plugin implementation details;
+- or example-by-example walkthroughs.
+
+Those are covered by other pages in the wiki.
+
+---
+
+## Relationship with Other Pages
+
+After understanding what GenESyS is in broad terms, the most natural next questions are:
+
+- How do I build it?
+- How is the repository organized?
+- What is the architecture?
+- What are the main modeling concepts?
+
+Those questions are answered by:
+
 - [[Getting Started]]
-
-If you want to **understand the repository**:
+- [[Build and Run]]
 - [[Repository Overview]]
-
-If you want to **understand the architecture**:
 - [[Core Architecture]]
-
-If you want to **understand extensibility**:
-- [[Plugin System]]
+- [[Simulation Concepts in GenESyS]]
 
 ---
 
-## Short Definition
+## Suggested Next Reading
 
-**GenESyS is a generic, extensible modeling and simulation platform built around a simulation kernel, a model abstraction, an event-driven execution engine, parser support, model data structures, and a plugin architecture.**
+After this page, the most natural next reading is:
+
+1. [[Getting Started]]
+2. [[Build and Run]]
+3. [[Repository Overview]]
+4. [[Simulation Concepts in GenESyS]]
