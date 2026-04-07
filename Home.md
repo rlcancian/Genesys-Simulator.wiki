@@ -1,123 +1,293 @@
-# Home
+# GenESyS Wiki Home
 
-Welcome to the **GenESyS Wiki**.
+Welcome to the **GenESyS** wiki.
 
-**GenESyS** stands for **Generic and Expansible System Simulator**. It is a **modeling and simulation platform** built to support not only simulation use, but also **research, experimentation, extension, and software development** around simulation engines, model components, parsers, and domain-specific plugins.
+GenESyS (**Ge**neric and E**xp**ansible **S**ystem Simulator) is a C++-based simulation platform organized as an extensible software architecture for modeling and simulation. It is designed around a reusable kernel, parser infrastructure, plugin-oriented extension points, optional applications, and automated tests.
 
-This wiki is intended for:
+This wiki should now be read in the context of the **current repository structure and build system**.
 
-- **users** who want to build and run models;
-- **students** learning simulation concepts through a real platform;
-- **researchers** exploring new modeling paradigms and architectures;
-- **developers** who want to understand or extend the codebase.
+> **Important**
+>
+> Older wiki content may still mention legacy repository layouts, older build paths, or directories such as `project` / `projects` as the main place to build the system.
+>
+> That is no longer the recommended interpretation of the repository.
+>
+> The current build workflow is centered on the repository root, especially:
+>
+> - `CMakeLists.txt`
+> - `CMakePresets.json`
 
 ---
 
 ## What GenESyS Is
 
-GenESyS is not just a single-purpose simulator. It is organized as a platform with:
+GenESyS is not just a fixed simulator with a closed set of built-in blocks. It is better understood as a **simulation platform** composed of:
 
 - a **simulation kernel**;
-- a **model abstraction**;
-- an **event-driven execution engine**;
-- a **plugin system** for extensibility;
-- a **parser infrastructure** for expressions;
-- **model data** such as queues, resources, variables, and statistics;
-- support for different **modeling domains**.
+- a **parser / semantic infrastructure**;
+- **plugin libraries** for components and data definitions;
+- optional **applications** such as terminal, GUI, and web front ends;
+- and automated **testing infrastructure**.
 
-The repository structure already reflects that broader scope, with top-level directories such as:
+This architecture makes GenESyS useful for different purposes:
 
-- `source/`
-- `models/`
-- `projects/`
-- `documentation/`
-- `docker/`
-- `temp/`
+1. **using** simulation models;
+2. **extending** the simulator with new capabilities;
+3. **studying** the simulator as a software architecture for modeling and simulation.
 
-and the plugin autoload list in:
+---
+
+## Current Build System
+
+The repository now uses **CMake** as its primary build system.
+
+### Main build entry points
+
+- `CMakeLists.txt`
+- `CMakePresets.json`
+
+### Technical baseline
+
+- **Minimum CMake version:** 3.24
+- **C++ standard:** C++23
+- **Preset generator:** `Ninja`
+
+### Main root build options
+
+The root build includes options such as:
+
+- `GENESYS_TERMINAL_APPLICATION`
+- `GENESYS_BUILD_GUI_APPLICATION`
+- `GENESYS_BUILD_WEB_APPLICATION`
+- `GENESYS_BUILD_TESTS`
+- `GENESYS_BUILD_KERNEL`
+- `GENESYS_BUILD_PARSER`
+- `GENESYS_BUILD_PLUGINS`
+- `GENESYS_BUILD_TOOLS`
+
+---
+
+## Quick Start
+
+### Debug build
+
+```bash
+cmake --preset debug
+cmake --build --preset debug
+ctest --preset debug
+```
+
+### Release build
+
+```bash
+cmake --preset release
+cmake --build --preset release
+```
+
+### Terminal application
+
+```bash
+cmake --preset terminal-app
+cmake --build --preset terminal-app
+```
+
+### Kernel unit tests
+
+```bash
+cmake --preset tests-kernel-unit
+cmake --build --preset tests-kernel-unit-run
+```
+
+### Smoke tests
+
+```bash
+cmake --preset tests-smoke
+cmake --build --preset tests-smoke
+ctest --preset tests-smoke
+```
+
+### Sanitizers
+
+```bash
+cmake --preset asan
+cmake --build --preset asan
+ctest --preset asan
+```
+
+```bash
+cmake --preset ubsan
+cmake --build --preset ubsan
+ctest --preset ubsan
+```
+
+---
+
+## Current Repository Structure
+
+The current repository should be interpreted approximately as follows:
+
+```text
+Genesys-Simulator/
+├── CMakeLists.txt
+├── CMakePresets.json
+├── autoloadplugins.txt
+├── documentation/
+├── docker/
+├── models/
+├── source/
+│   ├── applications/
+│   │   ├── gui/
+│   │   ├── terminal/
+│   │   └── web/
+│   ├── kernel/
+│   │   ├── simulator/
+│   │   ├── statistics/
+│   │   └── util/
+│   ├── parser/
+│   ├── plugins/
+│   └── tests/
+└── build/     # generated out-of-source build directories
+```
+
+### Main areas
+
+#### `source/kernel`
+Core implementation of the reusable simulation kernel, utility layer, and statistics layer.
+
+#### `source/parser`
+Parser and expression/semantic support used by the platform.
+
+#### `source/plugins`
+Plugin-related source code, including components and data definitions.
+
+#### `source/applications`
+Optional applications layered on top of the platform, including terminal, GUI, and web-related code.
+
+#### `source/tests`
+Unit and smoke tests.
+
+#### `models`
+Models and examples used with the simulator.
+
+#### `documentation`
+Supporting documentation and technical material.
+
+#### `docker`
+Container-related assets.
+
+---
+
+## GUI Status
+
+The Qt GUI is still part of the repository, but its build must be understood correctly.
+
+### What is true now
+
+- the GUI is enabled from the **root CMake workflow**;
+- the GUI source lives under `source/applications/gui/qt/GenesysQtGUI`;
+- CMake orchestrates the GUI build;
+- but the current GUI target still delegates compilation to `qmake`.
+
+### Practical consequence
+
+To build the GUI successfully, you need a valid Qt environment and `qmake` available in `PATH`.
+
+Example:
+
+```bash
+cmake -S . -B build/gui -G Ninja \
+  -DGENESYS_BUILD_GUI_APPLICATION=ON \
+  -DGENESYS_BUILD_TESTS=OFF
+
+cmake --build build/gui --target genesys_gui
+```
+
+---
+
+## Testing
+
+Testing is part of the normal development workflow.
+
+### Unit tests
+
+Unit tests are under:
+
+- `source/tests/unit`
+
+There is also a dedicated guide for the kernel unit-test workflow:
+
+- `source/tests/unit/KERNEL_UNIT_TESTS.md`
+
+### Smoke tests
+
+Smoke tests are under:
+
+- `source/tests/smoke`
+
+and are controlled by the corresponding build options.
+
+---
+
+## Plugin-Oriented Scope
+
+One of the best high-level indicators of the platform scope is:
 
 - `autoloadplugins.txt`
 
----
+That file reflects the broad plugin ecosystem associated with GenESyS, including families related to:
 
-## Main Ideas Behind the Platform
+- discrete-event and process-oriented simulation;
+- queues, resources, and routing;
+- state-machine and modal modeling;
+- differential equations and numerical support;
+- formulas and schedules;
+- Markov-chain-related modeling;
+- cellular automata;
+- SPICE / circuit-oriented modeling elements.
 
-The core ideas behind GenESyS are:
-
-1. **Genericity**  
-   The platform is meant to support more than one modeling style or domain.
-
-2. **Extensibility**  
-   New behaviors and model elements can be introduced through plugins.
-
-3. **Architecture-oriented design**  
-   Core simulation responsibilities are separated from modeling components, parser logic, event observation, and interfaces.
-
-4. **Research and educational value**  
-   GenESyS can be used both as a practical simulator and as a platform for studying how simulation engines are implemented.
+Therefore, GenESyS should be understood as a **multi-paradigm extensible simulation platform**.
 
 ---
 
-## What You Will Find in This Wiki
+## Recommended Reading Order
 
-This wiki is organized to help you move from a general understanding of the project to detailed technical knowledge.
+If you are new to the repository, a productive reading order is:
 
-### Start here
-- [[What is GenESyS?]]
-- [[Getting Started]]
-- [[Repository Overview]]
+1. `CMakeLists.txt`
+2. `CMakePresets.json`
+3. `source/kernel/simulator`
+4. `source/parser`
+5. `source/plugins`
+6. `source/applications/terminal`
+7. `source/tests/unit`
+8. `source/applications/gui/qt/GenesysQtGUI` if you are working on the GUI
 
-### Understand the architecture
-- [[Core Architecture]]
-- [[Model]]
-- [[ModelSimulation]]
-- [[Events and Future Events]]
-- [[OnEventManager]]
-- [[Parser and Expressions]]
-
-### Understand extensibility
-- [[Plugin System]]
-- [[Autoloaded Plugins]]
-- [[Standard Components]]
-- [[Anatomy of a Plugin]]
-
-### Explore usage and development
-- [[Models and Examples]]
-- [[Developer Guide]]
-- [[Tracing and Breakpoints]]
-- [[FAQ]]
+This order reflects the current build graph more accurately than older wiki pages that were written for earlier repository layouts.
 
 ---
 
-## Recommended Reading Paths
+## Documentation Status
 
-### If you are a new user
-Start with:
-1. [[What is GenESyS?]]
-2. [[Getting Started]]
-3. [[Models and Examples]]
+The implementation of GenESyS has evolved significantly. As a consequence, some older wiki pages may still contain:
 
-### If you are a developer
-Start with:
-1. [[Repository Overview]]
-2. [[Core Architecture]]
-3. [[Model]]
-4. [[ModelSimulation]]
-5. [[Plugin System]]
+- outdated directory names;
+- outdated build instructions;
+- references to older project layouts;
+- assumptions about classes, modules, or build tools that no longer match the current source tree.
 
-### If you are a researcher
-Start with:
-1. [[What is GenESyS?]]
-2. [[Core Architecture]]
-3. [[Plugin System]]
-4. [[Modeling Domains]]
+This wiki should progressively be updated to reflect the current repository state.
 
 ---
 
-## Quick Summary
+## Summary
 
-GenESyS is a **kernel-centered, plugin-based modeling and simulation platform**.  
-If you want to **use** it, this wiki will help you build and run models.  
-If you want to **extend** it, this wiki will help you understand how the platform is organized.
+At present, GenESyS should be read as:
 
-Continue with: [[What is GenESyS?]]
+- a **C++ simulation platform**;
+- built primarily through **root-level CMake**;
+- with **Ninja-based presets** in `CMakePresets.json`;
+- optional **terminal**, **GUI**, and **web** application layers;
+- plugin-oriented extensibility;
+- and integrated automated testing.
+
+For code-level truth, prefer the repository source tree and root CMake files over older historical wiki text.
