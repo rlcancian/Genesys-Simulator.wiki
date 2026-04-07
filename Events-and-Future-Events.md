@@ -1,177 +1,148 @@
 # Events and Future Events
 
-Discrete-event simulation depends on one central idea:  
-the model changes state only at **relevant instants**, and those instants are represented by **events**.
+This page explains the role of events and future-event logic in GenESyS.
 
-In GenESyS, this idea is materialized through:
-
-- the `Event` abstraction;
-- the **future events list**;
-- simulated-time advancement;
-- event dispatch to model components.
-
-This page explains how those pieces fit together.
+Event management is one of the most important concepts for understanding how many simulation models in GenESyS actually progress over simulated time.
 
 ---
 
-## The Role of Events
+## Why Events Matter
 
-An event represents an occurrence that happens at a specific simulated time and triggers a change in model state.
+In an event-driven simulation platform, the system does not progress by updating everything continuously at every possible instant.
 
-Examples of simulation events include:
-- entity arrival;
-- activity completion;
-- beginning of service;
-- end of service;
-- transfer of an entity to another component.
+Instead, it progresses through meaningful changes associated with events.
 
-In GenESyS, an event is not “the whole behavior.”  
-Instead, an event carries enough information to allow the platform to dispatch execution to the right place.
+This is one of the main reasons event concepts are central to simulator architecture.
 
 ---
 
-## What an Event Needs to Know
+## 1. Events as Units of Change
 
-Conceptually, an event must include:
+An event can be understood as a meaningful change in the state of the modeled system.
 
-- **when** it happens;
-- **which entity** is involved;
-- **which component** should handle the event;
-- optionally, **which input port** of the component is relevant.
+In practice, event-driven simulation relies on the idea that only certain moments matter for state transition.
 
-That is enough to let the simulation engine:
-1. choose the event;
-2. advance simulated time;
-3. dispatch processing to the correct component.
+That makes the event concept both efficient and semantically expressive.
 
 ---
 
-## The Future Events List
+## 2. Future Events
 
-The future events list is one of the most important runtime structures in the simulator.
+A future-event structure exists because many modeled changes are not applied immediately. They are scheduled for simulated times that lie ahead.
 
-It stores the events that are scheduled to happen in the future.
-
-Its main characteristics are:
-
-- it is ordered chronologically;
-- the next event to process is the earliest one;
-- events are constantly inserted and removed during execution;
-- it drives the advancement of simulated time.
-
-This structure is central to event-driven simulation.
+This allows the simulator to maintain a causally meaningful progression without pretending that everything happens at once.
 
 ---
 
-## Why the Future Events List Is Important
+## 3. Simulated Time and Events
 
-Without a future events list, the simulator would not know:
+Simulated time becomes operationally meaningful when events are ordered and processed relative to that time axis.
 
-- which event happens next;
-- to what time the simulation clock should advance;
-- how to organize pending activity completions and entity transfers.
+That is why future-event structures and simulated-time progression are tightly related.
 
-This is why the future events list is one of the most fundamental structures in discrete-event simulation engines.
-
----
-
-## How Simulated Time Advances
-
-In GenESyS, simulated time does not need to move continuously.
-
-Instead, the simulation engine:
-1. takes the next event from the future events list;
-2. sets simulated time to that event’s time;
-3. processes the event.
-
-This means time “jumps” from one relevant instant to the next.
-
-That is one of the defining features of discrete-event simulation.
-
----
-
-## Event Dispatch
-
-Selecting an event is not enough.  
-The simulator also needs to know **how to process it**.
-
-GenESyS handles this by dispatching the event to a model component.  
-The component is responsible for implementing the behavior associated with that occurrence.
-
-This creates an elegant separation:
-
-- the **simulation engine** handles time and scheduling;
-- the **components** handle model-specific behavior.
-
----
-
-## Events of the Model vs Events of the Simulator
-
-It is important to distinguish two different meanings of “event” in GenESyS.
-
-### Events of the model
-These are the actual simulation events:
-- they are stored in the future events list;
-- they advance simulated time;
-- they change model state.
-
-### Events of the simulator
-These are software-level notifications such as:
-- simulation started;
-- replication started;
-- entity created;
-- event processed;
-- breakpoint reached.
-
-These do not play the same role as model events in the future events list.
-
-This distinction is essential to understanding the architecture.
-
----
-
-## Conceptual Event Flow
-
-A simplified event flow in GenESyS is:
-
-1. a component schedules a future event;
-2. the event is inserted into the future events list;
-3. the simulation engine retrieves the earliest event;
-4. simulated time advances to the event time;
-5. the event is dispatched to the target component;
-6. the component may schedule new events.
-
-This loop continues until the replication ends.
-
----
-
-## Who Creates Future Events?
-
-Future events are usually created by:
-
-- source components that schedule arrivals;
-- activity-related components that schedule completions;
-- entity movement operations that schedule transfers to another component;
-- other behaviors that require something to happen at a future simulated time.
-
-This means the future events list is continuously shaped by the behavior of the model itself.
-
----
-
-## Why This Matters for Developers
-
-If you are extending GenESyS, understanding events and the future events list is essential because:
-
-- every event-driven behavior depends on it;
-- time-dependent components ultimately schedule events;
-- debugging simulation logic often requires understanding what was inserted in the future events list and why.
-
----
-
-## What to Read Next
-
-Continue with:
+Related page:
 
 - [[ModelSimulation]]
-- [[Simulation Concepts in GenESyS]]
-- [[ModelComponent]]
+
+---
+
+## 4. Event-Driven Progression
+
+In an event-driven simulator, a common conceptual cycle is:
+
+1. select the next relevant future event;
+2. advance simulated time to that event;
+3. apply the event’s effects;
+4. generate or schedule additional future events as needed.
+
+This is the heart of event-driven execution.
+
+---
+
+## 5. Events and the Model
+
+Events do not exist in abstraction from the model.
+
+Their meaning depends on:
+
+- the model structure;
+- component behavior;
+- entities or model state;
+- scheduled changes;
+- and simulator execution rules.
+
+Related page:
+
+- [[Model]]
+
+---
+
+## 6. Events and Components
+
+Many components in a simulation platform become meaningful because they create, transform, or respond to event-driven state transitions.
+
+That is one reason component logic and event logic should often be read together.
+
+Related pages:
+
+- [[Standard Components]]
+- [[Plugin System]]
+
+---
+
+## 7. Events and Observability
+
+A platform becomes much easier to inspect when significant event-related progression can be traced or observed.
+
+This does not mean that all event semantics belong to the observability layer, but it does mean there is a strong relationship between event progression and debugging support.
+
+Related pages:
+
 - [[OnEventManager]]
+- [[Tracing and Breakpoints]]
+
+---
+
+## 8. Future Events as Architectural Infrastructure
+
+The future-event structure is not just an implementation convenience.
+
+It is part of the architecture because it determines how event-driven models advance and how simulated time is interpreted.
+
+This makes it one of the foundations of many classical simulation flows supported by GenESyS.
+
+---
+
+## 9. Events in a Multi-Paradigm Platform
+
+Even though GenESyS is broader than pure discrete-event simulation, event concepts remain deeply important.
+
+They matter especially when reading:
+
+- classical process-flow models;
+- queueing and service-system models;
+- stepwise execution behavior;
+- and observability-oriented runtime logic.
+
+---
+
+## Relationship with Other Pages
+
+This page should be read together with:
+
+- [[ModelSimulation]]
+- [[Model]]
+- [[OnEventManager]]
+- [[Standard Components]]
+- [[Simulation Concepts in GenESyS]]
+
+---
+
+## Suggested Next Reading
+
+After this page, the most natural next reading is:
+
+1. [[ModelSimulation]]
+2. [[OnEventManager]]
+3. [[Standard Components]]
+4. [[Tracing and Breakpoints]]
